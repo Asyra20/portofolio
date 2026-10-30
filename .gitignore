@@ -1,0 +1,42 @@
+# Dependencies and local package/tool caches
+node_modules/
+.pnpm-store/
+.npm-cache/
+.tools/
+
+# Generated builds and type metadata
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output and duplicate raw recordings
+# Keep curated evidence linked from docs/verification READMEs.
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+docs/verification/**/video/
+
+# Local environment variables (commit only sanitized examples)
+.env*
+!.env.example
+
+# Logs, caches and local deployment metadata
+*.log
+.eslintcache
+.cache/
+.vercel/
+
+# Editor and operating-system local files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
