@@ -1,0 +1,11 @@
+{
+  "browser": "156.0.8078.4",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "renderer": "SwiftShader software GPU (explicit test flag)",
+  "metrics": "Status: ready · motion: full · visible: true\nRenderer: f3e09a8e-67f9-4961-b1e7-c4a047d506c9 · DPR: 1\nDraws: 30 · triangles: 73060\nGeometries: 11 · textures: 1\np95 frame: 306.70 ms · samples: 111\nANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "performanceScope": "Phase 4 world start only; software renderer, not hardware FPS or final-world verification"
+}

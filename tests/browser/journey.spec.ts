@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const evidence = 'docs/verification/phase-2';
+const evidence = 'docs/verification/phase-5';
 const progress = (page: Page) => page.locator('canvas').getAttribute('data-progress').then(p => Number(p));
 async function ready(page: Page) {
   await page.goto('/?diagnostics=1');
@@ -39,6 +39,14 @@ test('bottom entry, native wheel/keyboard/scrollbar mapping, reversal and first 
   await page.mouse.move(scrollbarX, dimensions.height * .5, { steps: 12 });
   await page.mouse.up();
   await expect.poll(() => progress(page)).toBeGreaterThan(.3);
+  // Chromium's compositor may deliver the final thumb position after mouseup.
+  // Let native scrolling settle before issuing an unrelated direct navigation.
+  await page.evaluate(() => new Promise<void>(resolve => {
+    let timer = setTimeout(done, 500);
+    function scrolling() { clearTimeout(timer); timer = setTimeout(done, 500); }
+    function done() { document.removeEventListener('scroll', scrolling); resolve(); }
+    document.addEventListener('scroll', scrolling);
+  }));
   await nativePosition(page, .47);
   await expect(page.locator('canvas')).toHaveAttribute('data-renderer-id', identity!);
   await expect(page.locator('.journey-hint')).toHaveAttribute('data-visible', 'false');
@@ -127,16 +135,19 @@ test('native touch semantics and visible ascend alternative on mobile emulation'
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: 300 }] });
   for (let y = 330; y <= 570; y += 30) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 190, y }] });
+    await page.waitForTimeout(50); // Human-paced drag, not an instantaneous fling.
   }
+  // Register before release so a fast scrollend cannot be missed.
+  const settled = page.evaluate(() => new Promise<void>(resolve => {
+    const timer = setTimeout(done, 8000);
+    function done() { clearTimeout(timer); document.removeEventListener('scrollend', done); setTimeout(resolve, 350); }
+    document.addEventListener('scrollend', done, { once: true });
+  }));
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect.poll(() => progress(page)).toBeGreaterThan(.01);
   // Native momentum consumes a tap used to stop scrolling. Wait for scrollend
   // before testing a separate activation rather than racing that gesture.
-  await page.evaluate(() => new Promise<void>(resolve => {
-    const timer = setTimeout(done, 2000);
-    function done() { clearTimeout(timer); document.removeEventListener('scrollend', done); resolve(); }
-    document.addEventListener('scrollend', done, { once: true });
-  }));
+  await settled;
   await page.getByRole('button', { name: 'Ascend', exact: true }).tap();
   await expect.poll(() => progress(page)).toBeGreaterThan(.2);
   await page.screenshot({ path: `${evidence}/touch-route.png`, style: '.diagnostics { visibility: hidden; }' });

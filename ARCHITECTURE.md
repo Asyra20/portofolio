@@ -1,6 +1,40 @@
 # THE SKY WAS NEVER REAL — Architecture
 
-Reconciled with MASTER_PROMPT.md §§3, 6–11, 13–16 on 2026-10-29. Phases 1–2 are implemented. Five chapter environments and signature effects remain planned. ROADMAP.md defines the gates.
+Reconciled with MASTER_PROMPT.md §§3, 6–11, 13–16. Phase 4 adds the sacred sky fracture on 2026-11-20 to the five-chapter graybox. Phase 5 adds deterministic ritual corruption on 2026-11-21. ROADMAP.md defines the gates.
+
+## Phase 5 ritual corruption
+
+`lib/journey/corruption.ts` owns seven scalar channels (six behaviors plus silence), seeded altar blocks and bounded coherent transforms. Subtle warning starts at .28; damage rises through .54-.80; crimson/oppression fade from .78 to .92. Structural damage remains frozen beyond .80 rather than rebuilding in the final chamber. Descending reconstructs every state directly from progress. No ambient clock, physics, accumulated events or gameplay choices.
+
+`world/effects/ritual-corruption.tsx` replaces the static ritual chapter renderer while borrowing the world's five base geometries. It owns three opaque surface shaders, one altar block geometry, one segmented arc geometry, instance buffers and a local crimson light. Architectural-coordinate branching shadow masks grow up surfaces; narrow seams emit crimson inside those masks. Glyph emission decays, 24 ring sectors detach, 32 altar blocks separate in a shared rising curl, and existing debris joins a bounded field. A low-amplitude smooth spatial warp distorts selected architecture while preserving its silhouette. The original altar block is removed, avoiding a duplicate intact body inside the shards.
+
+The world root reduces ambient/key illumination and fog range as oppression rises, then restores pale light approaching the throne. Two small sanctuary witnesses carry early surface anomalies. All material uniforms and instance matrices sample the rig's displayed progress at priority -1. The camera remains the sole writer at -2. Stable scratch objects and buffers avoid per-frame geometry allocation; diagnostics alone serialize small state/pose samples. Instance batches use conservative uncullable residency to cover bounded displacement; they remain finite. Low quality halves arc subdivisions; reduced motion scales deformation to 30 percent and retains coherent reversible structural motion, with no time-driven debris. No postprocessing or new dependencies.
+
+Owned materials/geometries and instance buffers are disposed separately; borrowed base geometry remains world-owned. Geometry/texture residency is measured across repeated journeys; it does not measure all GPU memory. Physical GPU/mobile verification remains outstanding. Original procedural rendering is an approximation pending Phase 6 artistic refinement.
+
+## Phase 4 sacred sky fracture
+
+`lib/journey/fracture.ts` owns seeded piece metadata and allocation-free state/transform sampling. Twelve irregular angular sectors each have inner and outer curved pieces: 24 fragments cover the whole disk while dormant. `world/effects/seal-geometry.ts` creates upper/lower skins, radial caps and side walls with 1.4-unit thickness. Independent face normals preserve readable edges. The former static annulus has been removed.
+
+Timeline: dormant through .33; activation .33-.375; failure .375-.42; opening .395-.445; camera crosses near .47-.48. Piece motion is radial translation plus bounded seeded vertical lift. Inner tips move 14-16 units outward; rings at radii 14/23/34 tilt and counter-rotate. The fully open geometry remains open through later chapters; descent reconstructs exact transforms. No physics/event history or second smoothing is used.
+
+`world/effects/sacred-fracture.tsx` owns its geometries, shader, ring material and depth-tested particle buffers. All are disposed by that owner; children disable automatic disposal. A custom opaque GLSL surface shades interrupted rings/angular glyphs, seam activation and lit wall rims. Ivory/crimson point lights and 40/120 fixed seeded particles support the opening. No post-processing or new dependency is introduced.
+
+`sealLookBack` in camera math supplies a quintic target excursion from .475-.644, peaking at .555 toward the real garden below. Camera position and arc-length pacing remain unchanged; the rig is still its sole writer. Fracture diagnostics share this same orientation envelope. Reduced motion uses the same essential reversible geometry and framing with existing immediate travel, no ambient particle drift or shake.
+
+Low quality is selected on initial portrait width (<600px) or `?quality=low`. It reduces fragment tessellation, ring segments and particles while keeping all 24 thick fragments, lights and camera clearance. Quality remains fixed for the renderer lifetime, avoiding reallocations during resize. Diagnostics expose stage values and actual render counts. Tests cover both tessellation tiers, triangle clearance including portrait/pointer margins, ring clearance, reversal, direct jumps, shaders and the lower-world view. Hardware performance remains a separate verification limit.
+
+The following P3 section records the structural foundation; its static corridor has now been replaced by the animated closed/open seal above.
+
+## Phase 3 world composition
+
+`world/chapters/layout.ts` generates five named world-space layouts from a fixed seed (7319). Chapter landmarks remain mounted at all progress values; renderer frustum culling bounds visible work without destroying the lower world. The finite instance counts are the initial residency budget; no streaming or per-frame reconstruction is introduced. Each chapter batches pieces by shape/material. `graybox-world.tsx` owns six shared geometries and nine materials, disposed once by the world owner. Each batch owns/disposes its instance buffers separately. Declarative lights remain R3F-owned.
+
+Garden roots/branches/foliage and grass, sanctuary vaults/bridges/altars/glyphs, ritual cathedral fragments and throne stairs/pylons/empty seat all use actual geometry at different depths. A closed curved annulus at y=36 with upper/lower skins and inner/outer walls supplies a thick seal anchor. Its radius-12 open corridor is intentionally static in P3; progressive fracture, opening choreography and the directed lower-world reveal belong to P4. Clearance tests include the portrait camera setback, bounded pointer offset and near-plane margin.
+
+`lib/journey/world.ts` supplies deterministic generation, spatial constants and a pure reversible atmosphere envelope. Background/fog colors and crimson emission sample the same displayed progress after the camera rig; no second smoothing or per-frame React state updates. The camera position/route remains unchanged. A shared snapshot calculation adds one ending threshold (>0.94) for the exact central line, removing it on descent. All major geometry is static graybox; no corruption animation is claimed.
+
+The original calibration geometry has been replaced. The P1/P2 descriptions below preserve navigation/lifecycle history; resource counts and current evidence are in docs/verification/phase-3/README.md.
 
 ## Current Phase 2 implementation
 

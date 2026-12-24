@@ -65,9 +65,11 @@ describe('continuous deterministic camera', () => {
       const at = sampleCamera(start, point());
       const after = sampleCamera(start + 1e-5, point());
       for (const axis of ['x', 'y', 'z', 'tx', 'ty', 'tz'] as const) {
-        expect(Math.abs(after[axis] - before[axis])).toBeLessThan(.002);
+        expect(Math.abs(after[axis] - before[axis])).toBeLessThan(axis.startsWith('t') ? .02 : .002);
         expect(Math.abs((after[axis] - at[axis]) - (at[axis] - before[axis]))).toBeLessThan(.00001);
       }
+      const direction = (p: CameraSample) => new Vector3(p.tx - p.x, p.ty - p.y, p.tz - p.z).normalize();
+      expect(direction(before).angleTo(direction(after))).toBeLessThan(.001);
     }
   });
   it('reconstructs identical samples reached in either direction', () => {

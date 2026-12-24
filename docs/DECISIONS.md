@@ -1,10 +1,10 @@
 # Decision Register
 
-Reconciled 2026-10-29 against the complete MASTER_PROMPT.md and the subsequent Phase 1 and Phase 2 authorizations. Required = brief/user instruction; selected = implementation choice; open = discovery to resolve in its owning phase. Implementation status is tracked in ROADMAP.md and the phase records below.
+Reconciled against the complete MASTER_PROMPT.md; updated for the Phase 3 authorization of 2026-11-09 and verification on 2026-11-10. Required = brief/user instruction; selected = implementation choice; open = discovery to resolve in its owning phase. Implementation status is tracked in ROADMAP.md and the phase records below.
 
 | ID | Status | Decision and evidence | Consequences / verification |
 | --- | --- | --- | --- |
-| D01 | Updated authorization | Planning handoff complete; user explicitly authorized P1 and P2 on 2026-10-29 | P2 verified; stop before P3 |
+| D01 | Updated authorization | User explicitly authorized P3 on 2026-11-09 after P1/P2 completion | Complete/verify five-chapter graybox; stop before P4 |
 | D02 | Resolved | MASTER_PROMPT.md now present; all 1,943 lines read | Missing-source blocker removed; requirement coverage in ROADMAP.md |
 | D03 | Required | One continuous five-chapter world and camera (§§3–4, 7, 10) | One persistent canvas; spatial groups and overlap; P3 identity/traversal checks |
 | D04 | Required | Next.js App Router/TypeScript/React/Three/R3F/Tailwind; prefer pnpm (§6) | Supersedes initial Vite proposal; exact compatible versions verified in P1 |
@@ -41,6 +41,17 @@ The initial missing-source plan proposed Vite, possible lasting ritual choices a
 
 Record date, source/evidence, alternatives, selected approach, affected phases/files and verification implications. Update all impacted documents together. Distinguish creative requirements from tunable choices (exact camera coordinates, effect windows, fonts, DPR, fragment counts and resource budgets). Do not ask for routine technical approval when the brief already authorizes an implementation choice.
 
+## P3 decisions — 2026-11-09
+
+- Preserve the verified continuous camera route and arrange landmarks around it. World-space y anchors 0/16/36/43/59 make one connected vertical world; no scene switches. Named chapter groups remain resident so adjacent structures and the lower world persist.
+- Seed 7319 produces repeatable tree foliage, vegetation and ritual fragments. Batch each chapter by five reusable shapes and surface material. One additional custom geometry is the curved thick seal; a finite authored instance population and frustum culling bound work. No dependency or lockfile changes.
+- Seal anchor is a closed curved annulus, 1.4 units thick, with a radius-12 static corridor centered at z=17. This deliberately tests spatial scale/clearance before P4 adds fragmentation and synchronized opening. A permanently open graybox corridor is not the completed sacred sky fracture.
+- Pure atmosphere sampling blends midnight/navy/violet/burgundy/near-black and reduces crimson emission toward V. Major structures stay static; the detached IV pieces are corruption anchors, not the six P5 behaviors.
+- Add exact final line above progress 0.94 and remove on descent. Signal and render-frame snapshot paths use the same helper; a browser-discovered mismatch was corrected and regression-tested.
+- World owner disposes shared geometries/materials; each InstancedMesh separately disposes its instance buffers. Verify repeated journeys and context recovery, not just component source.
+- Keep procedural graybox fidelity explicit: smooth botanical topology, weathering, mist/petals, glass, animated glyphs, fracture and corruption remain later phases. Preserve the seven required viewpoints as graybox evidence without relabeling static anchors as completed effects.
+- P3 verification uses an isolated production server on port 3001 and refuses server reuse. A detected development preview on port 3000 demonstrated that implicit reuse could mislabel development evidence as production; preserve the preview and test the built artifact separately.
+
 ## P2 decisions - 2026-10-29
 
 - One per-experience JourneyController owns native position/history and mutable displayed progress. React subscribes only to chapter/start thresholds; frame invalidation is separate. The camera rig is the sole camera writer. No state/animation dependency was added.
@@ -52,3 +63,23 @@ Record date, source/evidence, alternatives, selected approach, affected phases/f
 - Calibration geometry reuses shared buffers/material ownership. Repeated arches establish depth and travel only; they do not satisfy P3's distinct environments.
 
 History behavior references: [HTML navigation/history](https://html.spec.whatwg.org/dev/nav-history-apis.html), [scrollRestoration](https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration), [pageshow](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event). Installed Next guides were read before edits. Actual production tests, rather than documentation alone, verify implemented behavior.
+
+
+## 2026-11-20 - Phase 4 sacred fracture
+
+User authorized Phase 4; stop before Phase 5. Keep one canvas and the existing camera writer. Replace the static annulus with 24 seeded, curved, closed pieces (1.4 world-unit thickness). Pure progress functions own activation, failure, radial opening and light; no time-integrated explosion state. Opening is complete at p=.445, before physical crossing. Both quality tiers use identical piece transforms and retain solid side walls.
+
+Three partial ritual rings misalign through bounded rotations. Original polar glyphs and seams use a shared shader; surface-only seam emission avoids flat pink side walls. Backlights and depth-tested dust provide the reveal without a postprocessing dependency. Dispose owned geometry/materials explicitly. Low quality reduces tessellation and particles (120 to 40), selected once per renderer lifetime so resize does not churn GPU resources.
+
+The camera position route remains unchanged. A quintic target envelope from p=.475 to .645 briefly looks toward the actual garden below, peaking at .555. The fracture and camera share this pure envelope. Reduced motion preserves this essential spatial reveal while removing interpolation and ambient drift. Sampled triangle clearance covers both geometry tiers, all responsive camera setbacks and pointer extremes; ring clearance has a separate conservative bound.
+
+Software Chromium verification measures correctness and resource residency, not hardware FPS. Physical GPU/mobile performance remains a release limitation. Cathedral geometry beyond the breach remains Phase 3 graybox; six corruption behaviors are explicitly deferred to Phase 5. No external assets, dependencies or lockfile changes.
+
+
+## 2026-11-21 - Phase 5 ritual corruption
+
+User authorized Phase 5; stop before Phase 6. Replace the static ritual chapter rendering with owned opaque procedural materials and deterministic instance transforms, preserving the camera, scroll controller, fracture and other chapters. Use surface-coordinate masks for branching shadow growth and narrow crimson leakage instead of screen overlays or smoke. The 32-block altar and 24-sector ceremonial ring are bounded authored populations; damage follows shared progress fields, not random per-frame trajectories.
+
+Freeze structural damage after .80, then fade crimson/oppression to zero by .92. Reassembling the ritual during ascent would contradict the abandoned aftermath, so reconstruction occurs only on descent. Keep essential displacement in reduced motion but reduce spatial warping to 30 percent; no time-driven particles, flashing, shaking or audio. Low quality reduces arc tessellation while retaining all six behaviors. Borrow world geometries, own effect materials/extra geometries and dispose instance buffers explicitly. The fixed finite batches use conservative uncullable bounds for safe moving instances; record combined render cost rather than claiming hardware targets from SwiftShader.
+
+No dependency, lockfile, external asset or master prompt changes. Phase 6 still owns final botanical/architectural/material polish and final visual fidelity.

@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const evidence = 'docs/verification/phase-2';
+const evidence = 'docs/verification/phase-5';
 
 test('renders real geometry, keeps one renderer across resize/preferences, and captures baseline', async ({ page, browser }) => {
+  // Two renderer loads, 100 software-rendered samples, resize and narrative navigation.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -23,7 +25,7 @@ test('renders real geometry, keeps one renderer across resize/preferences, and c
   await writeFile(`${evidence}/baseline.json`, JSON.stringify({
     browser: browser.version(), userAgent: await page.evaluate(() => navigator.userAgent),
     viewport: page.viewportSize(), renderer: 'SwiftShader software GPU (explicit test flag)',
-    metrics, performanceScope: 'Phase 2 route-study start only; software renderer, not hardware FPS or final-world verification',
+    metrics, performanceScope: 'Phase 5 world start only; software renderer, not hardware FPS or final-world verification',
   }, null, 2));
   await page.goto('/');
   await expect(page.locator('#experience')).toHaveAttribute('data-status', 'ready');
@@ -112,10 +114,10 @@ test('provides useful narrative and retry when WebGL initialization fails', asyn
   await expect(page.locator('#narrative section')).toHaveCount(5);
 });
 
-test('server-rendered story and keyboard skip link remain accessible without JavaScript', async ({ browser }) => {
+test('server-rendered story and keyboard skip link remain accessible without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:3000');
+  await page.goto(baseURL!);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Read the narrative', exact: true }).first()).toBeFocused();
   await page.keyboard.press('Enter');

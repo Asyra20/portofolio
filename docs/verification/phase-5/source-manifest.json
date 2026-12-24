@@ -1,0 +1,9 @@
+{
+  "lib/journey/corruption.ts": "de2876ce547085b0af49b3bd53279baece24cb3a3ff5a08e5b094178617bf9a2",
+  "world/effects/ritual-corruption.tsx": "33334dd70a62f440c929a9b93009fdfe8a956657b2950f13003183bd63b02cee",
+  "world/chapters/graybox-world.tsx": "d1208a4d0502fe6250f3b3b73ed0c332ebb84c798888449ba2f512fb21e73921",
+  "components/experience/narrative.tsx": "ce678ddb92228a4993f0acac032dbf859c75d8488cfdd949a8c2056e891158a4",
+  "tests/unit/corruption.test.ts": "a6638ddbb5bd09838d1d1f32fe52075df749849090337d74211d03bdcda5308f",
+  "tests/browser/corruption.spec.ts": "f50ab01c19b9db54d176cc07dccddcec50d08aa82070975a3b26d0981a25011d",
+  "tests/browser/foundation.spec.ts": "5d895132f4e54507c35f502397d2a01874bf124a2674985c0d576385bdbb4a28"
+}

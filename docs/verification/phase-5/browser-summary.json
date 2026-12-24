@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-21",
+  "gitBase": "87acb00 (uncommitted workspace; source-manifest.json records final hashes)",
+  "unitTestsPassed": 35,
+  "uniqueBrowserChecksVerified": 15,
+  "initialFullRun": {
+    "startTime": "2026-11-21T02:07:06.134Z",
+    "duration": 639479.2949999999,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "finalBuildTargetedRun": {
+    "startTime": "2026-11-21T02:18:44.613Z",
+    "duration": 133247.195,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "result": "14/15 in full run; final corruption modes and corrected-budget baseline all pass. All 15 unique checks verified across runs, not one clean full-suite run.",
+  "limitations": "SwiftShader only; physical GPU/mobile and final art unverified."
+}

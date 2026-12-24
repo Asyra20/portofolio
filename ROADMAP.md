@@ -1,10 +1,10 @@
 # THE SKY WAS NEVER REAL — Roadmap
 
-Updated 2026-10-29. **P0–P2 complete; implementation 2 of 7 phases verified.** The foundation and bidirectional camera route are implemented and tested. P3–P7 remain unstarted; calibration geometry is not the five-chapter artwork.
+Updated 2026-11-21. **P0-P5 complete; implementation 5 of 7 phases verified.** Five graybox environments, reversible physical sky fracture and six ritual corruption behaviors share one persistent world. P6-P7 remain unstarted.
 
 ## Authority, objectives and scope
 
-MASTER_PROMPT.md is the authoritative creative/technical brief. Following the Roadmap First planning handoff, the user explicitly authorized Phases 1 and 2. Phase 2 is verified; stop before P3 until the next instruction.
+MASTER_PROMPT.md is the authoritative creative/technical brief. The user authorized P5 on 2026-11-21. Complete ritual corruption verification and stop before P6 until the next instruction.
 
 Deliver an original, locally runnable and production-buildable cinematic artwork: **THE SKY WAS NEVER REAL**, tagline “Every miracle has a price. Every heaven has a secret.” Preserve WONDER → UNEASE → HORROR → REVELATION → SILENCE through one continuous world. The viewer begins beneath a beautiful moonlit sky, ascends through sacred architecture, breaks/crosses the false sky, witnesses failed ritual corruption, and finds an empty monumental throne. Gothic occult dark fantasy and tragic supernatural anime atmosphere guide composition; no copied franchise imagery or conventional website layout.
 
@@ -83,14 +83,14 @@ Verified result: 17 unit tests and all 10 production Chromium tests pass, along 
 
 Dependency: P2. No substantial artistic polish until this milestone passes.
 
-- [ ] Stage I — THE MOONLIT OATH (0–20%): recognizable procedural tree/moon/garden, foreground vegetation and distant ruins.
-- [ ] Stage II — THE FORGOTTEN SANCTUARY (20–40%): monumental columns, arches, bridges, ritual rings/platforms and original glyph grammar.
-- [ ] Stage III — THE SEVENTH SEAL (40–60%): curved boundary with thickness, crossing corridor and realm visible beyond.
-- [ ] Stage IV — THE UNBOUND RITUAL (60–82%): fragmented cathedral/altars/rings with corruption surface anchors and negative space.
-- [ ] Stage V — THE THRONE WITHOUT GOD (82–100%): recognizable monumental empty throne/altar, rings/arches, quiet composition and exact final line.
-- [ ] Integrate overlapping spatial transitions, smooth palette/fog cues, chapter labels and final descend action in one persistent world.
-- [ ] Establish shared-resource lifecycle, bounded detail residency, transition visibility and camera clearance; preserve lower world for later breach views.
-- [ ] Verify all chapters in either direction, jumps, portrait framing and repeated resource sampling.
+- [x] Stage I — THE MOONLIT OATH (0–20%): recognizable procedural tree/moon/garden, foreground vegetation and distant ruins.
+- [x] Stage II — THE FORGOTTEN SANCTUARY (20–40%): monumental columns, arches, bridges, ritual rings/platforms and original glyph grammar.
+- [x] Stage III — THE SEVENTH SEAL (40–60%): curved boundary with thickness, crossing corridor and realm visible beyond.
+- [x] Stage IV — THE UNBOUND RITUAL (60–82%): fragmented cathedral/altars/rings with corruption surface anchors and negative space.
+- [x] Stage V — THE THRONE WITHOUT GOD (82–100%): recognizable monumental empty throne/altar, rings/arches, quiet composition and exact final line.
+- [x] Integrate overlapping spatial transitions, smooth palette/fog cues, chapter labels and final descend action in one persistent world.
+- [x] Establish shared-resource lifecycle, bounded detail residency, transition visibility and camera clearance; preserve lower world for later breach views.
+- [x] Verify all chapters in either direction, jumps, portrait framing and repeated resource sampling.
 
 Deliverable: complete five-chapter graybox with distinguishable landmarks, real spatial travel and narrative destination.
 
@@ -98,17 +98,19 @@ Verification: five chapter captures, full bidirectional route, renderer identity
 
 Definition of done: all five named environments are recognizable and reachable, the throne ends the journey, no blank chapter/transition or camera teleport occurs, and one renderer persists. Fracture/corruption are not claimed complete by their graybox anchors. Five identical labeled boxes do not qualify.
 
+Verified result (2026-11-10): typecheck, lint, 22 unit tests, production build and all 11 browser tests pass. Seven desktop and seven portrait graybox captures inspected; three round trips retain one renderer and stable 6 geometry / 1 texture counts. Exact final line appears and reverses correctly. Evidence: docs/verification/phase-3/README.md. Static open seal and detached ritual anchors do not complete fracture or corruption. Physical-device/GPU checks remain unverified.
+
 ## P4 — Sacred sky fracture and physical crossing
 
 Dependency: P3. Highest signature-effect priority.
 
-- [ ] Build seeded curved fracture segments with front/back faces and edge thickness; prototype in the actual camera route.
-- [ ] Integrate original glyph activation, embedded ritual rings, emissive seams and restrained membrane shading.
-- [ ] Author dormant boundary, awakening, structural failure, rupture and crossing as deterministic progress stages.
-- [ ] Separate fragments and misalign rings in 3D; synchronize opening clearance with camera/near-plane/pointer corridor.
-- [ ] Show actual corrupted architecture beyond; briefly frame the beautiful world below through the breach.
-- [ ] Add controlled ivory/crimson backlighting, depth-aware particles and optional bloom/distortion within measured cost.
-- [ ] Preserve thick geometry and crossing on low quality/reduced motion; verify direct jumps and reconstruction on descent.
+- [x] Build seeded curved fracture segments with front/back faces and edge thickness; prototype in the actual camera route.
+- [x] Integrate original glyph activation, embedded ritual rings, emissive seams and restrained membrane shading.
+- [x] Author dormant boundary, awakening, structural failure, rupture and crossing as deterministic progress stages.
+- [x] Separate fragments and misalign rings in 3D; synchronize opening clearance with camera/near-plane/pointer corridor.
+- [x] Show actual corrupted architecture beyond; briefly frame the beautiful world below through the breach.
+- [x] Add controlled ivory/crimson backlighting, depth-aware particles and optional bloom/distortion within measured cost.
+- [x] Preserve thick geometry and crossing on low quality/reduced motion; verify direct jumps and reconstruction on descent.
 
 Deliverable: integrated signature reveal with genuine physical passage through a substantial celestial seal.
 
@@ -116,24 +118,28 @@ Verification: dormant/awakening/failure/rupture/crossing captures, side/edge thi
 
 Definition of done: all five stages are readable; fragments separate spatially; camera crosses safely; lower world and dark realm establish enclosure; descent reconstructs the boundary coherently. No screen-overlay-only substitute, clipping, blank reveal or known shader failures. Primary focal hierarchy survives every quality tier.
 
+Verified result (2026-11-20): typecheck, lint, 30 unit tests and production build pass. All 13 unique browser checks verified across the initial run and targeted reruns; the world test timeout and resize automation race were corrected without removing assertions. All seven mandatory views, both fracture tiers and a sampled recording frame inspected. Three round trips retain one renderer and stable 19 geometry / 1 texture counts. Evidence and execution history: docs/verification/phase-4/README.md. Physical GPU/mobile performance remains unverified; six corruption behaviors and final art remain incomplete.
+
 ## P5 — Ritual corruption and transition to silence
 
 Dependency: P4; uses the shared progress/camera/material contracts.
 
-- [ ] Implement surface-bound shadow tendril propagation.
-- [ ] Implement sacred glyph/ring decay and controlled detachment.
-- [ ] Implement narrow crimson emissive leakage within dark material.
-- [ ] Implement instanced fragmentation on deterministic coherent motion fields.
-- [ ] Implement bounded spatial deformation preserving architectural readability.
-- [ ] Implement environmental lighting, silhouette, atmosphere and debris response.
-- [ ] Seed restrained anomalies in II/III, intensify IV, then fade crimson/motion into V's monumental throne reveal.
-- [ ] Test repeatability, reverse reassembly, direct jumps, reduced motion, shader correctness and combined fracture/corruption cost.
+- [x] Implement surface-bound shadow tendril propagation.
+- [x] Implement sacred glyph/ring decay and controlled detachment.
+- [x] Implement narrow crimson emissive leakage within dark material.
+- [x] Implement instanced fragmentation on deterministic coherent motion fields.
+- [x] Implement bounded spatial deformation preserving architectural readability.
+- [x] Implement environmental lighting, silhouette, atmosphere and debris response.
+- [x] Seed restrained anomalies in II/III, intensify IV, then fade crimson/motion into V's monumental throne reveal.
+- [x] Test repeatability, reverse reassembly, direct jumps, reduced motion, shader correctness and combined fracture/corruption cost.
 
 Deliverable: coherent failed-ritual realm and gradual transition to the still, empty throne.
 
 Verification: tests compare identical progress reached directly/forward/backward; capture all six behaviors and high-intensity composition; record IV→V and reverse video.
 
 Definition of done: all six behaviors function and reverse predictably; corruption reads as supernatural ritual decay, not digital glitches/smoke/fire; architecture remains legible; the ending loses aggressive crimson and movement. No invented ritual choices or irreversible events. Fracture and prior navigation regressions remain passing.
+
+Verified result (2026-11-21): all six behaviors implemented, with deterministic reconstruction and a silent ending. Typecheck/lint/build and 35 unit tests pass. All 15 unique browser checks verified across the full run (14 passes, one baseline timeout) and final-build targeted rerun (3 passes). Baseline timeout increased from 45 to 90 seconds without dropping assertions; actual rerun took 47.4 seconds. Seven desktop and seven portrait chapter captures, both corruption tiers and a recording frame inspected. Three round trips retain one renderer and stable 21 geometries / 1 texture. Evidence: docs/verification/phase-5/README.md. Shader surface masks and bounded deformation are procedural approximations; physical GPU/mobile and final art remain unverified.
 
 ## P6 — Artistic refinement across the complete journey
 
@@ -216,10 +222,10 @@ Brief targets: approximately 60 FPS capable desktop and 30 FPS or better support
 | Tool/GPU/mobile availability unknown | Cannot substantiate visual/FPS claims | P1 inventory, actual render inspection where available, explicit unverified matrix |
 | Package compatibility or asset limits | Build failures or inconsistent art | P1 dependency check; procedural-first assets, local licensed fallbacks in P6 |
 
-No missing-master-prompt blocker remains. P1 resolved dependency selection, available test environment and initial scene resource budgets. Physical-device performance remains open. P2 resolves the touch-hint conflict with explanatory copy and accessible controls without input inversion; actual-phone validation remains pending. Phases 1-2 were authorized and implemented; later phases are not started.
+No missing-master-prompt blocker remains. P1 resolved dependency selection and test environment. Physical-device performance remains open. P2 resolves the touch-hint conflict with explanatory copy and accessible controls without input inversion; actual-phone validation remains pending. P3's five environments and production regression are verified. P4 fracture and regression verification is complete with documented hardware limits. P6-P7 remain unstarted.
 
 ## Progress and next milestone
 
-P0 planning and P1-P2 implementation verified. P3-P7 remain unchecked. Changed files, commands, evidence and limitations are recorded in docs/PHASES.md. MASTER_PROMPT.md remains unchanged.
+P0 planning and P1-P5 implementation verified. P6-P7 remain unchecked. Changed files, commands, evidence and limitations are recorded in docs/PHASES.md. MASTER_PROMPT.md remains unchanged.
 
-Next phase after instruction: **P3 - Complete five-chapter graybox**. Build distinguishable garden, sanctuary, seal, ritual and throne environments along the verified route before artistic polish or signature-effect refinement. Update this roadmap and docs/PHASES.md after each verified phase.
+Next phase only on instruction: **P6 - Artistic refinement across the complete journey**. Refine composition, silhouettes, materials, atmosphere, typography and mobile framing while preserving verified fracture, corruption, navigation and the quiet ending. Update this roadmap and docs/PHASES.md after each verified phase.

@@ -7,9 +7,9 @@ ROADMAP.md owns task status and definitions of done. This document owns checkpoi
 | P0 | Reconciled planning package | Document audit and master-prompt trace | Complete — documentation only |
 | P1 | Runnable WebGL foundation | Build/typecheck, rendered scene, resize/fallback checks, baseline metrics | Complete — software-WebGL verification; hardware limits recorded |
 | P2 | Reverse navigation and camera route | Logic tests, supported-input runs, bidirectional video | Complete - software WebGL and emulated touch; physical-device limits recorded |
-| P3 | Five-chapter graybox | Chapter captures, full traversal, renderer/resource diagnostics | Not started |
-| P4 | Integrated sacred sky fracture | Stage captures, reverse playback, tier timings | Not started |
-| P5 | Six corruption behaviors and transition to silence | Deterministic progress tests, behavior captures, reverse traversal | Not started |
+| P3 | Five-chapter graybox | Chapter captures, full traversal, renderer/resource diagnostics | Complete - production Chromium/software WebGL; physical-device limits recorded |
+| P4 | Integrated sacred sky fracture | Stage captures, reverse playback, tier timings | Complete - production Chromium/software WebGL; hardware limits recorded |
+| P5 | Six corruption behaviors and transition to silence | Deterministic progress tests, behavior captures, reverse traversal | Complete - production Chromium/software WebGL; hardware limits recorded |
 | P6 | Complete artistic experience | Visual rubric review, viewport/tier captures, prior regressions | Not started |
 | P7 | Release candidate | Full requirement trace, production build, device results, limitations | Not started |
 
@@ -112,6 +112,33 @@ Incomplete: master-prompt analysis, requirement trace, chapter details, reverse-
 - Definition-of-done result and roadmap updates:
 - Next phase:
 
+## P3 implementation checkpoint — 2026-11-09 to 2026-11-10
+
+Authorization: user requested “kerjakan phase 3” and then “lanjutkan phase 3.” Scope is a complete five-chapter graybox; P4 is not authorized. Source is the working tree based on commit `87acb00`.
+
+Implemented: original seeded tree/garden/moon and distant ruins; floating pointed-arch sanctuary with bridges, altar and interrupted-arc glyphs; closed curved thick seal with a static open camera corridor; fragmented ritual cathedral with corruption anchors; monumental empty throne with stairs, split pylons, rings and exact final line. All occupy one persistent world on the existing camera route. Background/fog/crimson emission interpolate reversibly from shared displayed progress. Ending UI uses one threshold snapshot helper and disappears on descent.
+
+Changed/new files:
+
+- `world/chapters/layout.ts`, `graybox-world.tsx`: five layouts, seed, instanced chapter batches, shared resources, shell geometry and atmosphere integration.
+- `world/foundation-world.tsx`: replace calibration geometry while preserving canvas/lifecycle.
+- `lib/journey/world.ts`, `math.ts`, `controller.ts`, `use-journey.ts`: world constants/atmosphere and shared ending snapshot.
+- `components/experience/experience.tsx`, `narrative.tsx`, `app/globals.css`: chapter mood captions, exact final line, responsive ending and honest narrative status.
+- `tests/unit/world.test.ts`, `tests/browser/world.spec.ts`, `foundation.spec.ts`, `journey.spec.ts`, `playwright.config.ts`: deterministic world/clearance tests, fourteen captures, repeated resource sampling, phase-specific evidence, native-input settling fixes and an isolated production server on port 3001.
+- Documentation: README, ROADMAP, DESIGN, ARCHITECTURE, AGENTS, ASSET_ATTRIBUTION, docs/PHASES, docs/DECISIONS and docs/verification/phase-3/. No dependency, lockfile or master-prompt changes.
+
+Checks on 2026-11-10: local TypeScript (`node node_modules/typescript/bin/tsc --noEmit`), ESLint (`node node_modules/eslint/bin/eslint.js .`), Vitest (`node node_modules/vitest/vitest.mjs run`, 22 tests) and production build (`node node_modules/next/dist/bin/next build`) pass. Browser command: `node node_modules/@playwright/test/cli.js test`; final outcome is recorded in the evidence summary below. Commands are equivalent to the existing pnpm scripts; no package install was needed.
+
+Visual verification: all seven graybox viewpoints at desktop and portrait were captured and opened; one sampled recording frame was inspected. Garden/sanctuary/seal/ritual/throne silhouettes are distinct, actual depth persists, controls remain readable, exact ending is visible and there is no blank chapter. Three seal viewpoints and the ritual view are static anchors, not completed fracture/corruption acceptance. Both direction recordings and camera/resource JSON are retained in verification/phase-3/.
+
+Corrections: unified duplicate signal/frame snapshot logic after the final text initially failed to appear; added threshold regression. Paced touch automation and registered scrollend before release. Waited for the compositor's final native scrollbar position before direct-jump testing. The exhaustive world test's 180-second budget proved insufficient on software WebGL; 300 seconds now covers 66 settled waypoints, fourteen captures and video encoding without relaxing assertions. An escalated rerun on 2026-11-09 was not executed because automatic approval review reached a usage limit, not because it judged the action unsafe; verification resumed the following day.
+
+Environment: Windows 11, Node 24.16.0, Chromium 156.0.8078.4 using explicit SwiftShader, DPR 1, seed 7319. Baseline 1440x900; chapter recording 1280x900; portrait 390x844. See baseline.json and world-resources.json for actual timing and counts. Software timings are not physical-GPU FPS. Counts sample geometry/texture residency, not every GPU allocation.
+
+Remaining limitations: physical touch/mobile, host GPU, Safari/Firefox and OS backgrounding unverified. Primitive botanical joints, broad seal surface, simple materials and basic lighting remain graybox fidelity. P4 fracture staging/safe opening/lower-world framing, P5 six corruption behaviors and P6 polish remain incomplete. No external asset, audio, deployment or Phase 4 feature added. Master SHA-256 remains 4C6050ECCAD5599E1E917B6FF7C772BFADD9DBE90F3CC6FDCF09A9BCD77EA422.
+
+Verification isolation correction: a resumed run reused the user's development preview on port 3000. It was interrupted and not counted as production acceptance. Playwright now starts `next start` on port 3001 with server reuse disabled; the JavaScript-disabled test uses the configured base URL. The user's existing preview was preserved.
+
 ## P2 implementation checkpoint - 2026-10-29
 
 Authorization: user requested "kerjakan phase 2." Completed only the reverse-scroll/camera/navigation milestone; P3 is not started.
@@ -129,3 +156,54 @@ Visual evidence: desktop, portrait reduced-motion, fallback/context-loss, six ro
 Baseline: Chromium 156.0.8078.4, explicit SwiftShader on Windows 11; 1440x900, DPR 1, 34 draws, 8,966 triangles, 7 geometries, 1 texture, software p95 90.00 ms over 104 samples. This is not hardware FPS or a final-world performance pass. Physical phone, host GPU, Safari/Firefox and actual OS backgrounding remain unverified. History navigation is tested; actual bfcache adoption is browser-dependent. Native momentum is allowed to settle before testing a subsequent touch button activation.
 
 Definition of done: P2 passes with its permitted explicit physical-touch limitation. All eight P2 roadmap tasks checked; P3-P7 remain unchecked. No implementation blocker remains for P3. Next phase, only after instruction: complete five-chapter graybox. Final art, fracture/crossing and six corruption behaviors remain later work. Master prompt hash unchanged: 4C6050ECCAD5599E1E917B6FF7C772BFADD9DBE90F3CC6FDCF09A9BCD77EA422.
+
+Final P3 result (2026-11-10): all 11 production browser tests passed in 385.8 seconds, zero skipped/unexpected/flaky tests. Typecheck/lint/build and 22 units pass. Browser summary saved in verification/phase-3/browser-summary.json. Three repeated trips retained 6 geometries and 1 texture; entry baseline 25 draws / 73,348 triangles / software p95 321.10 ms, final sampled throne 33 draws / 41,180 triangles / software p95 359.40 ms. These do not certify hardware FPS. P3 definition of done passes with documented hardware limits; all eight P3 tasks checked, P4-P7 unchecked. Next: P4 only after explicit instruction. The test-owned port-3001 server terminates with Playwright; the existing user development preview on port 3000 is preserved.
+
+
+## P4 implementation checkpoint - 2026-11-20
+
+Authorization: user requested "lanjut phase 4." Implemented sacred sky fracture only; Phase 5 corruption remains unstarted.
+
+Changed files: new lib/journey/fracture.ts, world/effects/seal-geometry.ts and sacred-fracture.tsx; integrated in world/chapters/graybox-world.tsx; target-look envelope in lib/journey/math.ts; accurate feature status in components/experience/narrative.tsx. Tests: new tests/unit/fracture.test.ts and tests/browser/fracture.spec.ts; camera-continuity assertions in tests/unit/journey-math.test.ts; phase-specific evidence paths in foundation/journey/world browser tests; extended software-renderer budget in world.spec.ts. Documentation: AGENTS, ARCHITECTURE, DESIGN, ROADMAP, README, ASSET_ATTRIBUTION, docs/DECISIONS, docs/PHASES and docs/verification/phase-4/. Existing Phase 3 uncommitted files preserved. No dependency, lockfile or master changes.
+
+Implemented: seeded 24-piece closed curved seal, solid front/back/side geometry, original glyph/seam shader, five pure progress stages, spatial separation, three misaligned rings, ivory/crimson backlights and depth-tested dust. A continuous camera-target glance reveals the actual garden below before returning toward the ritual realm. All effects reconstruct on descent and direct jumps; low/reduced modes retain thickness and physical crossing. The existing cathedral is visible beyond; its six corruption behaviors are not claimed.
+
+Verification commands: local TypeScript and ESLint passed; `node node_modules/vitest/vitest.mjs run` passed 30 tests; `node node_modules/next/dist/bin/next build` passed. Browser command `node node_modules/@playwright/test/cli.js test` initially passed 12 of 13: repeated traversal reached three stable round trips but exceeded its 300-second budget during portrait captures. Raised only that test budget to 480 seconds, preserving every assertion. After visually correcting seam emission that covered fragment walls and updating narrative status, rebuilt successfully and reran fracture, repeated traversal and both narrative fallback tests. Final results recorded below when complete.
+
+Corrections from verification: camera target continuity is tested as normalized viewing direction in addition to positional continuity; a long look target can move farther without an orientation jump. Clearance covers actual triangles at 501 progress samples, both tessellation tiers, responsive setbacks and pointer extremes. A separate conservative ring test includes tilt and tube radius. Shader syntax and side-wall highlight issues were corrected before acceptance.
+
+Limitations: explicit SwiftShader on Windows 11 is not hardware GPU performance. Physical mobile/touch, Intel GPU, Safari/Firefox and OS backgrounding remain unverified. Final artwork, six corruption behaviors and optional postprocessing/audio remain later work. No deployment or external assets. Next: Phase 5 only on explicit instruction.
+
+
+Rerun detail: both fracture tiers and both narrative fallbacks passed on the final build. The world test then exposed a resize/event-order race in automation: a programmatic jump was sent before the browser delivered the viewport resize, whose existing controller policy correctly restores the prior normalized position. The test now waits two animation frames after setViewportSize, explicitly checks that the prior endpoint is preserved, then begins portrait traversal. Only the world test is rerun after this test-only correction. No assertions or chapter captures were removed. The intermediate four-pass/one-failure result is retained in browser-targeted-summary.json.
+
+
+Final P4 result: the corrected repeated-world test passed in 4.5 minutes (4.4-minute test). All 13 unique browser checks are verified across the initial run and targeted reruns, not one clean full-suite execution. Both final-build fracture tests and both narrative fallback tests passed; the corrected world test passes with all 14 chapter captures, three round trips, stable renderer, 19 geometries / 1 texture and no console/page errors. Typecheck/lint/build and 30 unit tests pass. All seven mandatory desktop views, seven portrait chapter views, both fracture-stage sets and a sampled fracture recording frame were opened and inspected. Browser run summaries and videos are retained in verification/phase-4/.
+
+Final resource sample: 36 draws, 40,460 triangles, 19 geometries, 1 texture; exact rolling software interval is in world-resources.json. Fracture standard sample p95 326.50 ms; baseline p95 306.70 ms. None is hardware FPS or final performance acceptance. P4 definition of done passes with explicit device limitations; seven P4 tasks checked, P5-P7 unchecked. No implementation blocker remains for P5. Master SHA-256 unchanged: 4C6050ECCAD5599E1E917B6FF7C772BFADD9DBE90F3CC6FDCF09A9BCD77EA422. Next: Phase 5 only after instruction.
+
+
+## P5 implementation checkpoint - 2026-11-21
+
+Authorization: user requested "lanjut phase 5." Scope is all six ritual corruption behaviors and the transition to silence; no Phase 6 refinement or deployment.
+
+Source files: new lib/journey/corruption.ts and world/effects/ritual-corruption.tsx; integrated ritual renderer and environment response in world/chapters/graybox-world.tsx; accurate status copy in components/experience/narrative.tsx. Tests: new tests/unit/corruption.test.ts and tests/browser/corruption.spec.ts; existing browser evidence paths advanced to phase-5 while preserving prior artifacts. Documentation: AGENTS, ROADMAP, DESIGN, ARCHITECTURE, README, ASSET_ATTRIBUTION, docs/DECISIONS, docs/PHASES and phase-5 evidence. Existing uncommitted Phase 3/4 work preserved; no dependency/lockfile/master changes.
+
+Implemented: branching architectural surface shadows; ring/glyph decay and 24 detached sectors; narrow emissive crimson seams; a 32-block altar separating through a coherent deterministic field; bounded smooth spatial deformation; ambient/key-light reduction, denser fog, local crimson light and existing debris response. Early anomalies appear on sanctuary witnesses. Structural motion freezes before the throne; crimson/oppression fade to zero by .92. All structural state reconstructs from scroll, including reverse and jumps. Low tier retains all six channels; reduced motion reduces deformation and adds no ambient movement.
+
+Preflight: installed Next use-client guide read; typecheck and lint pass; 35 unit tests pass; production build passes. An initial equality test distinguished JavaScript negative zero from zero at the reconstructed pose; canonical zero rotation now removes that ambiguity. Fog mutation was moved into an explicit resource update helper to meet the React lint convention. Low/reduced production browser test passed and its six screenshots were opened: visible stone-bound incisions, fragmented altar, broken ring, darkening and a quiet throne. Full 15-test suite is running; final result below when complete.
+
+Verification limits: explicit SwiftShader on Windows 11, not the host Intel Graphics GPU. Physical mobile/touch, other browsers and hardware FPS remain unavailable. Surface shadow masks and low-amplitude deformation are original procedural approximations; final silhouette/material polish remains Phase 6. No new external assets, sound, gameplay, backend or postprocessing. Next phase only after instruction: P6.
+
+
+Browser progress: both corruption modes and both fracture modes pass on the same production build. The foundation baseline test exceeded its inherited 45-second total budget after two loads, 100 timing samples, portrait resize and narrative navigation; its trace showed the rendered story, with no shader failure. Its own timeout is now 90 seconds, preserving all assertions; a targeted rerun follows the full suite. Runtime source is unchanged.
+
+
+Full run: 14/15 passed in 10.7 minutes; only the baseline timeout failed. Repeated-world test passed in 3.6 minutes: all fourteen desktop/portrait captures and three round trips, stable renderer identity and 21 geometries / 1 texture, no errors. Final sample 40 draws / 41,948 triangles / software p95 362.50 ms. All seven desktop and seven portrait chapter captures were opened, along with both corruption stage sets and the extracted video frame.
+
+One final shader correction multiplies the growth mask by a smooth zero-state gate, so there is no residual shadow at damage zero. This affects only the initial tiny-mask interval, not geometry or later fracture/corruption staging. Rebuilt successfully; typecheck/lint pass. Both corruption modes and the baseline test are rerun on this build. Prior full-run summary retained; final results follow below.
+
+
+Final P5 result: targeted final-build run passed all three tests (both corruption modes plus baseline). Baseline passed in 47.4 seconds under its 90-second budget. All 15 unique checks are verified across runs; not a single clean full-suite run. Initial and final execution summaries, source hashes, screenshots and recordings are retained in verification/phase-5/. Final-build corruption peak and low/reduced silence screenshots were opened again. Typecheck/lint/build pass; 35 units pass. No outstanding functional blocker remains. All eight P5 roadmap tasks checked; P6/P7 remain unchecked.
+
+Resource evidence: three round trips retain 21 geometries / 1 texture, one renderer and no console/page errors. Combined full-world sample 40 draws / 41,948 triangles / software p95 362.50 ms. This is not hardware FPS. Render counts depend on viewport and culling; low-demand zero samples are not zero cost. Phase 5 definition of done passes within documented software verification scope. Physical devices, GPU performance and final art remain open. No dependency, lockfile, external asset or deployment changes. MASTER_PROMPT SHA256 unchanged: 4C6050ECCAD5599E1E917B6FF7C772BFADD9DBE90F3CC6FDCF09A9BCD77EA422. Stop before Phase 6 until explicitly instructed.

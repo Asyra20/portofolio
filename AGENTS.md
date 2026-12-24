@@ -2,7 +2,7 @@
 
 ## Authority and scope
 
-Read MASTER_PROMPT.md and ROADMAP.md, DESIGN.md, ARCHITECTURE.md, docs/PHASES.md and docs/DECISIONS.md before work. The master prompt governs the artwork. The user explicitly authorized Phase 2 on 2026-10-29; the foundation and reverse-scroll camera systems are implemented. Do not proceed to Phase 3 or later phases without the next instruction. Use the active agent/model; do not delegate or switch models.
+Read MASTER_PROMPT.md and ROADMAP.md, DESIGN.md, ARCHITECTURE.md, docs/PHASES.md and docs/DECISIONS.md before work. The master prompt governs the artwork. The user explicitly authorized Phase 5 on 2026-11-21: complete and verify ritual corruption and transition to silence. Do not proceed to Phase 6 or later phases without the next instruction. Use the active agent/model; do not delegate or switch models.
 
 Preserve the master prompt and unrelated files. The repository uses Next.js App Router, TypeScript, React, Three.js/R3F and Tailwind with pnpm 10.34.9. Keep pnpm-lock.yaml current and check peer compatibility when changing dependencies. No backend, authentication, database, paid service or unnecessary global state library.
 

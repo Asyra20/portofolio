@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-20",
+  "uniqueTestsVerified": 13,
+  "unitTestsPassed": 30,
+  "runs": {
+    "initialFull": {
+      "startTime": "2026-11-20T13:47:24.658Z",
+      "duration": 616159.374,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "finalBuildFractureAndFallback": {
+      "startTime": "2026-11-20T13:58:10.418Z",
+      "duration": 389279.57800000004,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "correctedWorld": {
+      "startTime": "2026-11-20T14:05:06.707Z",
+      "duration": 267675.482,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "result": "All 13 unique browser checks verified across initial run and targeted reruns. Initial timeout and resize automation race corrected; not a single clean full-suite run.",
+  "hardware": "Explicit SwiftShader; physical GPU/mobile unverified"
+}

@@ -11,7 +11,7 @@ export default function Narrative() {
     <article id="narrative" className="narrative" tabIndex={-1} aria-labelledby="narrative-title">
       <p className="eyebrow">An alternative to the visual experience</p>
       <h2 id="narrative-title">Beyond the false sky</h2>
-      <p>The complete story is available here without motion, sound, or WebGL. The interactive world is currently a camera-route study.</p>
+      <p>The complete story is available here without motion, sound, or WebGL. The interactive world contains five graybox environments and a reversible sacred sky fracture. The ritual realm now decays and reconstructs with scroll; final artistic refinement is still in development.</p>
       <nav aria-label="Narrative chapters">{chapters.map(([id, title], i) => <a key={id} href={`#${id}`} aria-label={title}>Chapter {i + 1}</a>)}</nav>
       {chapters.map(([id, title, text]) => <section id={id} key={id}><h3>{title}</h3><p>{text}</p></section>)}
       <blockquote>Heaven was never a place. It was a promise someone broke.</blockquote>

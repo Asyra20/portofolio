@@ -21,6 +21,9 @@ export function chapterAt(progress: number) {
   for (let i = CHAPTERS.length - 1; i > 0; i--) if (p >= CHAPTERS[i].start) return i;
   return 0;
 }
+export function journeySnapshot(progress: number) {
+  return chapterAt(progress) + (progress > .025 ? 8 : 0) + (progress > .94 ? 16 : 0);
+}
 export function damp(current: number, target: number, delta: number, rate = 9) {
   if (!Number.isFinite(delta) || delta <= 0) return current;
   const next = target + (current - target) * Math.exp(-rate * delta);
@@ -32,6 +35,12 @@ export function smoothstep(t: number) {
 }
 
 export type CameraSample = { x: number; y: number; z: number; tx: number; ty: number; tz: number };
+function cinematicEase(value: number) {
+  const t = clamp01(value); return t * t * t * (t * (t * 6 - 15) + 10);
+}
+export function sealLookBack(progress: number) {
+  return cinematicEase((progress - .475) / .08) * (1 - cinematicEase((progress - .555) / .09));
+}
 function curve(t: number, out: CameraSample) {
   out.x = 1.6 * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t) ** 2;
   out.y = 5.5 + 64 * t; // Strictly ascending, no spline overshoot.
@@ -59,5 +68,11 @@ export function sampleCamera(progress: number, out: CameraSample) {
     if (LENGTHS[mid] < distance) lo = mid; else hi = mid;
   }
   const blend = (distance - LENGTHS[lo]) / (LENGTHS[hi] - LENGTHS[lo]);
-  return curve((lo + blend) / 256, out);
+  curve((lo + blend) / 256, out);
+  // A reversible look down through the opened seal; position stays on the
+  // verified ascending route. Quintic easing keeps orientation acceleration calm.
+  const glance = sealLookBack(progress);
+  out.ty += (9 - out.ty) * glance;
+  out.tz += (-5 - out.tz) * glance;
+  return out;
 }

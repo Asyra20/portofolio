@@ -20,7 +20,7 @@ export default function Experience() {
   const visible = usePageVisible();
   const systemReduced = useSystemMotion();
   const reduced = preference === 'reduced' || systemReduced;
-  const { journey, chapter, initialized, started } = useJourney(reduced);
+  const { journey, chapter, initialized, started, ending } = useJourney(reduced);
   const current = CHAPTERS[Math.max(0, chapter)];
   const fail = useCallback(() => setStatus('unavailable'), []);
   const onStatus = useCallback((next: RenderStatus) => setStatus(next), []);
@@ -39,7 +39,7 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" className="experience" aria-label="Ascending camera route study" data-status={status} data-initialized={initialized} data-motion={reduced ? 'reduced' : 'full'}>
+    <section id="experience" className="experience" aria-label="Five-chapter ascending world" data-ending={ending} data-started={started} data-status={status} data-initialized={initialized} data-motion={reduced ? 'reduced' : 'full'}>
       <div className="world" aria-hidden="true">
         <SceneErrorBoundary key={attempt} onError={fail}>
           <World journey={journey} status={status} visible={visible} reduced={reduced} diagnostics={diagnostics} onStatus={onStatus} onMetrics={setMetrics} />
@@ -61,8 +61,9 @@ export default function Experience() {
       </div>}
       <div className="caption">
         <p className="chapter-title" aria-live="polite">{current.roman} · {current.name}</p>
-        <p className="eyebrow">Camera-route study · Environments in development</p>
+        <p className="eyebrow">{['Wonder', 'Unease', 'Horror', 'Revelation', 'Silence'][Math.max(0, chapter)]}</p>
       </div>
+      {ending && status === 'ready' && <p className="final-line" role="status">Heaven was never a place. It was a promise someone broke.</p>}
       <div className="journey-hint" data-visible={!started}>
         <span className="desktop-hint">SCROLL UP TO ASCEND</span>
         <span className="touch-hint">SWIPE UP TO ASCEND<small>Drag your finger down to move the page upward, or use Ascend.</small></span>

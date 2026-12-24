@@ -1,4 +1,4 @@
-import { chapterAt, clamp01, damp, scrollPosition, scrollProgress, smoothstep } from './math';
+import { journeySnapshot, clamp01, damp, scrollPosition, scrollProgress, smoothstep } from './math';
 
 // One instance per experience. Mutable frame data stays out of React state.
 export class JourneyController {
@@ -21,7 +21,7 @@ export class JourneyController {
   getSnapshot = () => this.snapshot;
   getServerSnapshot = () => -1;
   private signal() {
-    const next = this.initialized ? chapterAt(this.displayed) + (this.displayed > .025 ? 8 : 0) : -1;
+    const next = this.initialized ? journeySnapshot(this.displayed) : -1;
     if (next !== this.snapshot) { this.snapshot = next; this.listeners.forEach(fn => fn()); }
     this.frames.forEach(fn => fn());
   }
@@ -106,7 +106,7 @@ export class JourneyController {
   }
   step(delta: number) {
     this.displayed = this.reduced ? this.target : damp(this.displayed, this.target, Math.min(Math.max(delta, 0), .1));
-    const next = chapterAt(this.displayed) + (this.displayed > .025 ? 8 : 0);
+    const next = journeySnapshot(this.displayed);
     if (next !== this.snapshot && this.initialized) { this.snapshot = next; this.listeners.forEach(fn => fn()); }
     return this.displayed;
   }
