@@ -1,10 +1,10 @@
 # THE SKY WAS NEVER REAL — Roadmap
 
-Updated 2026-11-21. **P0-P5 complete; implementation 5 of 7 phases verified.** Five graybox environments, reversible physical sky fracture and six ritual corruption behaviors share one persistent world. P6-P7 remain unstarted.
+Updated 2026-12-24. P0-P7 verified on the documented Chromium matrix. Local release candidate ready.
 
 ## Authority, objectives and scope
 
-MASTER_PROMPT.md is the authoritative creative/technical brief. The user authorized P5 on 2026-11-21. Complete ritual corruption verification and stop before P6 until the next instruction.
+MASTER_PROMPT.md is the authoritative creative/technical brief. The user authorized P7 on 2026-12-24. Scope ends at local release readiness.
 
 Deliver an original, locally runnable and production-buildable cinematic artwork: **THE SKY WAS NEVER REAL**, tagline “Every miracle has a price. Every heaven has a secret.” Preserve WONDER → UNEASE → HORROR → REVELATION → SILENCE through one continuous world. The viewer begins beneath a beautiful moonlit sky, ascends through sacred architecture, breaks/crosses the false sky, witnesses failed ritual corruption, and finds an empty monumental throne. Gothic occult dark fantasy and tragic supernatural anime atmosphere guide composition; no copied franchise imagery or conventional website layout.
 
@@ -145,15 +145,15 @@ Verified result (2026-11-21): all six behaviors implemented, with deterministic 
 
 Dependency: P5. Refine from actual rendered evidence, not source code alone.
 
-- [ ] Refine tree silhouette, branching, foliage, grass, flowers/petals, mist, monuments and distant celestial depth.
-- [ ] Refine sanctuary gothic modules, weathered materials, glass-like fragments, original glyphs/energy paths and subtle anomalies.
-- [ ] Refine fracture composition and crossing as the principal cinematic moment.
-- [ ] Refine corrupted cathedral remains and the throne's original throne/altar/monument silhouette, negative space and pale light.
-- [ ] Integrate restrained typography, final exact line, navigation and fading hints; no conventional site layout.
-- [ ] Author mobile framing, landmark scale, text/control placement and tiered detail; tune reduced-motion variants.
-- [ ] Review all transitions for smooth light/palette/motion changes and real depth.
-- [ ] Decide optional audio from suitable original/licensed local assets; if included, muted by default with explicit activation and accessible controls.
-- [ ] Create ASSET_ATTRIBUTION.md recording external sources/licenses/creators/restrictions, or explicitly procedural-only visuals; include fonts/audio where used.
+- [x] Refine tree silhouette, branching, foliage, grass, flowers/petals, mist, monuments and distant celestial depth.
+- [x] Refine sanctuary gothic modules, weathered materials, glass-like fragments, original glyphs/energy paths and subtle anomalies.
+- [x] Refine fracture composition and crossing as the principal cinematic moment.
+- [x] Refine corrupted cathedral remains and the throne's original throne/altar/monument silhouette, negative space and pale light.
+- [x] Integrate restrained typography, final exact line, navigation and fading hints; no conventional site layout.
+- [x] Author mobile framing, landmark scale, text/control placement and tiered detail; tune reduced-motion variants.
+- [x] Review all transitions for smooth light/palette/motion changes and real depth.
+- [x] Decide optional audio from suitable original/licensed local assets; if included, muted by default with explicit activation and accessible controls.
+- [x] Create ASSET_ATTRIBUTION.md recording external sources/licenses/creators/restrictions, or explicitly procedural-only visuals; include fonts/audio where used.
 
 Deliverable: coherent original art direction in every chapter with no unreported placeholders.
 
@@ -165,13 +165,13 @@ Definition of done: all chapters meet their named visual identity, the fracture 
 
 Dependency: P6.
 
-- [ ] Run all §16 acceptance checks, typecheck, lint, unit tests and production build/start; fix implementation errors.
-- [ ] Verify desktop/mobile inputs, navigation after jumps, reload/history, resize, focus, reduced motion, skip controls and no critical horizontal overflow.
-- [ ] Inspect shader compilation, browser console, context loss/recovery and meaningful graphics fallback.
-- [ ] Measure cold load and warmed production traversal; optimize adaptive DPR, instancing, polygons, texture residency, transparency and post-processing from evidence.
-- [ ] Repeat journeys and sample renderer/resource counts to detect leaks; inspect React update frequency and hidden-tab behavior.
-- [ ] Finalize README with overview/stack/prerequisites/install/dev/build/start/controls/compatibility/limitations and asset attribution.
-- [ ] Produce final evidence/report separating completed features, procedural approximations, unverified hardware and known limitations.
+- [x] Run all §16 acceptance checks, typecheck, lint, unit tests and production build/start; fix implementation errors.
+- [x] Verify desktop/mobile inputs, navigation after jumps, reload/history, resize, focus, reduced motion, skip controls and no critical horizontal overflow.
+- [x] Inspect shader compilation, browser console, context loss/recovery and meaningful graphics fallback.
+- [x] Measure cold load and warmed production traversal; optimize adaptive DPR, instancing, polygons, texture residency, transparency and post-processing from evidence.
+- [x] Repeat journeys and sample renderer/resource counts to detect leaks; inspect React update frequency and hidden-tab behavior.
+- [x] Finalize README with overview/stack/prerequisites/install/dev/build/start/controls/compatibility/limitations and asset attribution.
+- [x] Produce final evidence/report separating completed features, procedural approximations, unverified hardware and known limitations.
 
 Deliverable: locally runnable release candidate, reproducible documentation and verification evidence. Hosting/deployment is not required by this brief.
 
@@ -222,10 +222,10 @@ Brief targets: approximately 60 FPS capable desktop and 30 FPS or better support
 | Tool/GPU/mobile availability unknown | Cannot substantiate visual/FPS claims | P1 inventory, actual render inspection where available, explicit unverified matrix |
 | Package compatibility or asset limits | Build failures or inconsistent art | P1 dependency check; procedural-first assets, local licensed fallbacks in P6 |
 
-No missing-master-prompt blocker remains. P1 resolved dependency selection and test environment. Physical-device performance remains open. P2 resolves the touch-hint conflict with explanatory copy and accessible controls without input inversion; actual-phone validation remains pending. P3's five environments and production regression are verified. P4 fracture and regression verification is complete with documented hardware limits. P6-P7 remain unstarted.
+No missing-master-prompt blocker remains. P1 resolved dependency selection and test environment. Physical phone performance remains open. P2 resolves the touch-hint conflict with explanatory copy and accessible controls without input inversion; actual-phone validation remains pending. P3's five environments and production regression are verified. P4 fracture and regression verification is complete with documented hardware limits. P7 desktop measurement and remaining limits are recorded in docs/verification/phase-7/README.md.
 
 ## Progress and next milestone
 
-P0 planning and P1-P5 implementation verified. P6-P7 remain unchecked. Changed files, commands, evidence and limitations are recorded in docs/PHASES.md. MASTER_PROMPT.md remains unchanged.
+P0 planning and P1-P7 implementation verified on the available matrix. Changed files, commands, evidence and limitations are recorded in docs/PHASES.md. MASTER_PROMPT.md remains unchanged.
 
-Next phase only on instruction: **P6 - Artistic refinement across the complete journey**. Refine composition, silhouettes, materials, atmosphere, typography and mobile framing while preserving verified fracture, corruption, navigation and the quiet ending. Update this roadmap and docs/PHASES.md after each verified phase.
+No additional phase scheduled. Physical phones and other browser engines remain unverified.

@@ -22,7 +22,18 @@ export default function JourneyRig({ journey, diagnostics }: { journey: JourneyC
     framing.current = framing.current === null || journey.reduced ? mobile : damp(framing.current, mobile, dt);
     pointer.current.x = journey.reduced ? 0 : damp(pointer.current.x, journey.pointerX * .35, dt, 5);
     pointer.current.y = journey.reduced ? 0 : damp(pointer.current.y, -journey.pointerY * .15, dt, 5);
+    // Open the vertical field around the widest portrait landmarks.
+    if ('fov' in camera) {
+      const fov = 50 + framing.current * .65;
+      if (camera.fov !== fov) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+    }
     camera.position.set(point.x + pointer.current.x, point.y + pointer.current.y, point.z + framing.current);
+    // Continue a demand-driven frame only while interpolation is unfinished.
+    if (!journey.reduced && (p !== journey.target || framing.current !== mobile ||
+      pointer.current.x !== journey.pointerX * .35 || pointer.current.y !== -journey.pointerY * .15)) invalidate();
     camera.lookAt(point.tx, point.ty, point.tz);
     if (!positioned.current) {
       gl.domElement.setAttribute('data-positioned', 'true');

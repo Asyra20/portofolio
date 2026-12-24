@@ -1,9 +1,9 @@
 'use client';
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GrayboxWorld from './chapters/graybox-world';
-import { cappedDpr, FrameWindow, renderMode, safeDelta, type RenderStatus } from '@/lib/rendering/policy';
+import { cappedDpr, ResolutionBudget, FrameWindow, renderMode, safeDelta, type RenderStatus } from '@/lib/rendering/policy';
 import JourneyRig from './journey-rig';
 import type { JourneyController } from '@/lib/journey/controller';
 
@@ -17,13 +17,9 @@ type Props = {
   onStatus: (status: RenderStatus) => void; onMetrics: (metrics: WorldMetrics) => void;
 };
 
-function Unsupported({ onStatus }: Pick<Props, 'onStatus'>) {
-  useEffect(() => { onStatus('unavailable'); }, [onStatus]);
-  return null;
-}
-
-function Lifecycle({ onStatus, onMetrics, diagnostics, visible, reduced, status }: Props) {
+function Lifecycle({ onStatus, onMetrics, diagnostics, visible, reduced, status, onDensity }: Props & { onDensity: (value: number) => void }) {
   const { gl, invalidate } = useThree();
+  const budget = useRef(new ResolutionBudget());
   const samples = useRef(new FrameWindow());
   const elapsed = useRef(0);
   const first = useRef(true);
@@ -50,13 +46,19 @@ function Lifecycle({ onStatus, onMetrics, diagnostics, visible, reduced, status 
 
   useEffect(() => {
     first.current = true;
+    budget.current.reset();
     if (visible && status === 'ready') invalidate();
   }, [visible, reduced, status, invalidate]);
 
   useFrame((_, delta) => {
+    if (!first.current && !reduced && visible && status === 'ready') {
+      const current = gl.getPixelRatio();
+      const next = budget.current.sample(delta, current, cappedDpr(window.devicePixelRatio));
+      if (next !== current) onDensity(next);
+      if (diagnostics) samples.current.push(delta * 1000);
+    }
+    first.current = false;
     if (!diagnostics) return;
-    if (first.current) first.current = false;
-    else if (!reduced && visible && delta < .5) samples.current.push(delta * 1000);
     elapsed.current += safeDelta(delta);
     if (elapsed.current < 1 && !reduced) return;
     elapsed.current = 0;
@@ -68,15 +70,15 @@ function Lifecycle({ onStatus, onMetrics, diagnostics, visible, reduced, status 
 }
 
 export default function FoundationWorld(props: Props) {
+  const [density, setDensity] = useState(() => cappedDpr(window.devicePixelRatio));
   return <Canvas
     camera={{ position: [0, 3.4, 13], fov: 50, near: .1, far: 120 }}
-    dpr={cappedDpr(window.devicePixelRatio)}
-    frameloop={renderMode(props.visible, props.reduced, props.status)}
+    dpr={density}
+    frameloop={renderMode(props.visible, props.reduced, props.status, props.diagnostics)}
     gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-    fallback={<Unsupported onStatus={props.onStatus} />}
     aria-label="A continuous world from moonlit garden to empty celestial throne"
   >
-    <Lifecycle {...props} />
+    <Lifecycle {...props} onDensity={setDensity} />
     <JourneyRig journey={props.journey} diagnostics={props.diagnostics} />
     <GrayboxWorld journey={props.journey} diagnostics={props.diagnostics} />
   </Canvas>;

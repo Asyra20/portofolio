@@ -74,3 +74,53 @@ h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size
   .diagnostics { top: 13rem; font-size: 9px; }
 }
 @media (max-height: 600px) and (min-width: 701px) { .caption { bottom: 1rem; } .controls { bottom: 1rem; } .journey-hint { bottom: 8rem; } }
+
+/* Keep the centre clear once the ascent begins. */
+.experience[data-started="true"] .masthead { opacity: 0; pointer-events: none; }
+.chapter-nav button, .journey-actions button {
+  background: #080d19c9;
+  border-color: transparent;
+  border-bottom-color: #a89a7866;
+  font-family: Georgia, serif;
+  letter-spacing: .07em;
+}
+.chapter-nav button[aria-current], .journey-actions button:hover, .chapter-nav button:hover {
+  color: #ffe6b4;
+  border-color: transparent;
+  border-bottom-color: #efcf92;
+  background: #191c29eb;
+}
+.final-line, .journey-hint, .caption, .masthead { text-shadow: 0 1px 4px #02040b, 0 0 14px #02040b; }
+.final-line { text-wrap: balance; top: 74%; }
+@media (max-width: 700px) {
+  .final-line { top: 68%; max-width: 21rem; }
+  .journey-actions { justify-content: space-between; gap: .2rem; }
+  .journey-actions button { letter-spacing: .025em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience[data-started="true"] .masthead, .journey-hint { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .controls { justify-content: space-between; gap: .65rem; }
+  .journey-actions button { flex: 1 1 auto; padding-inline: .25rem; }
+  .chapter-nav { top: 8.5rem; }
+}
+@media (max-width: 370px) {
+  .controls { left: .7rem; right: .7rem; }
+  .journey-actions button { font-size: .61rem; }
+  .final-line { top: 61%; }
+}
+@media (max-height: 520px) and (min-width: 520px) {
+  .masthead { top: .8rem; left: 1rem; }
+  .masthead .eyebrow, .caption .eyebrow { display: none; }
+  .masthead h1 { font-size: 1.1rem; margin: 0; }
+  .chapter-nav { top: .5rem; right: 1rem; left: auto; }
+  .controls { inset: auto 1rem .5rem 1rem; max-width: none; flex-flow: row wrap; gap: .4rem; align-items: center; justify-content: space-between; }
+  .controls label { flex-direction: row; align-items: center; }
+  .journey-actions { width: auto; gap: .2rem; }
+  .journey-actions button { padding: .25rem; font-size: .65rem; }
+  .caption { bottom: 6.5rem; left: 1rem; }
+  .journey-hint { bottom: 6rem; left: auto; right: 1rem; transform: none; width: 47%; }
+  .final-line { top: 58%; }
+}

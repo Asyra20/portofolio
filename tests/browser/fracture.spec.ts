@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
-const evidence = 'docs/verification/phase-5';
+const evidence = 'docs/verification/phase-7';
 const stages = [['dormant', .32], ['awakening', .365], ['failure', .40], ['rupture', .445], ['crossing', .48], ['below', .555], ['beyond', .67]] as const;
 
 for (const low of [false, true]) test(`fracture stages, reverse reconstruction and shader health (${low ? 'low portrait reduced' : 'standard desktop'})`, async ({ browser }) => {
   test.setTimeout(180_000);
   await mkdir(evidence, { recursive: true });
-  const context = await browser.newContext({ viewport: low ? { width: 390, height: 844 } : { width: 1100, height: 800 }, reducedMotion: low ? 'reduce' : 'no-preference', recordVideo: low ? undefined : { dir: `${evidence}/video`, size: { width: 1100, height: 800 } } });
+  const context = await browser.newContext({ viewport: low ? { width: 390, height: 844 } : { width: 1100, height: 800 }, reducedMotion: low ? 'reduce' : 'no-preference', recordVideo: low ? undefined : { dir: `${evidence}/video`, size: { width: 480, height: 340 } } });
   const page = await context.newPage(); const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()); });

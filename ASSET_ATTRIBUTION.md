@@ -16,3 +16,7 @@ Phase 4 adds original seeded curved seal fragments, GLSL interrupted-arc/angular
 
 
 Phase 5 (2026-11-21): original procedural shadow/seam shaders, segmented ceremonial ring and seeded altar fragments, authored in this repository. No external textures/models/fonts/audio or licenses added.
+
+## P6 - 2026-12-24
+
+Original instanced botanical forms, tracery, lancets, throne, mineral bands, atmospheric shader and seal edge shading authored in this repository. No imported models, images, textures, recordings or font files. Georgia, Times New Roman, Arial and Helvetica use the viewer's local system fonts with generic fallbacks. Audio omitted by design. No new third-party asset terms.

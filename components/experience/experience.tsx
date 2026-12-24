@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePageVisible, useSystemMotion } from '@/lib/rendering/browser-state';
 import type { MotionPreference, RenderStatus } from '@/lib/rendering/policy';
 import { SceneErrorBoundary } from './error-boundary';
@@ -12,6 +12,13 @@ import { CHAPTERS } from '@/lib/journey/math';
 const World = dynamic(() => import('@/world/foundation-world'), { ssr: false });
 
 export default function Experience() {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = root.current;
+    if (node && new URLSearchParams(location.search).has('profile')) {
+      node.dataset.commits = String(Number(node.dataset.commits ?? 0) + 1);
+    }
+  });
   const [status, setStatus] = useState<RenderStatus>('loading');
   const [attempt, setAttempt] = useState(0);
   const [preference, setPreference] = useState<MotionPreference>('system');
@@ -39,7 +46,7 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" className="experience" aria-label="Five-chapter ascending world" data-ending={ending} data-started={started} data-status={status} data-initialized={initialized} data-motion={reduced ? 'reduced' : 'full'}>
+    <section ref={root} id="experience" className="experience" aria-label="Five-chapter ascending world" data-ending={ending} data-started={started} data-status={status} data-initialized={initialized} data-motion={reduced ? 'reduced' : 'full'}>
       <div className="world" aria-hidden="true">
         <SceneErrorBoundary key={attempt} onError={fail}>
           <World journey={journey} status={status} visible={visible} reduced={reduced} diagnostics={diagnostics} onStatus={onStatus} onMetrics={setMetrics} />

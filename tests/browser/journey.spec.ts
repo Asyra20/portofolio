@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const evidence = 'docs/verification/phase-5';
+const evidence = 'docs/verification/phase-7';
 const progress = (page: Page) => page.locator('canvas').getAttribute('data-progress').then(p => Number(p));
 async function ready(page: Page) {
   await page.goto('/?diagnostics=1');
@@ -102,9 +102,9 @@ test('programmatic travel can be interrupted without a later snap', async ({ pag
 });
 
 test('captures continuous forward/reverse route and records camera samples', async ({ browser }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await mkdir(evidence, { recursive: true });
-  const context = await browser.newContext({ viewport: { width: 1000, height: 700 }, recordVideo: { dir: `${evidence}/video`, size: { width: 1000, height: 700 } } });
+  const context = await browser.newContext({ viewport: { width: 1000, height: 700 }, recordVideo: { dir: `${evidence}/video`, size: { width: 480, height: 340 } } });
   const page = await context.newPage();
   await ready(page);
   const identity = await page.locator('canvas').getAttribute('data-renderer-id');

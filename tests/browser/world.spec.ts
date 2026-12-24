@@ -1,18 +1,18 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const evidence = 'docs/verification/phase-5';
+const evidence = 'docs/verification/phase-7';
 const views = [
   ['garden', .04], ['sanctuary', .28], ['seal-before', .42],
   ['seal-structure', .48], ['crossing-corridor', .53], ['ritual', .70], ['throne', 1],
 ] as const;
 
-test('five-chapter graybox: seven views, portrait framing and stable repeated traversal', async ({ browser }) => {
+test('five-chapter release candidate: seven views, portrait framing and stable repeated traversal', async ({ browser }) => {
   // Seven captures per viewport plus 66 settled waypoints and video encoding
   // are intentionally slower on the explicit software WebGL test renderer.
   test.setTimeout(480_000);
   await mkdir(evidence, { recursive: true });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, recordVideo: { dir: `${evidence}/video`, size: { width: 1280, height: 900 } } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, recordVideo: { dir: `${evidence}/video`, size: { width: 480, height: 340 } } });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

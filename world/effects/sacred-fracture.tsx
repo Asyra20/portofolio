@@ -26,8 +26,12 @@ void main(){
  float depth=36.0-r*r*.003-vLocal.y;
  float rim=1.0-smoothstep(.035,.16,min(abs(depth),abs(1.4-depth)));
  vec3 edge=vec3(.12,.075,.10)*shade+vec3(.64,.48,.30)*rim*(.08+light*.75);
+ float bevel=abs(depth-.7);
+ edge *= .58+.32*smoothstep(.12,.65,bevel)+.1*sin(depth*32.+a*12.);
+ edge += vec3(1.,.69,.38)*light*exp(-14.*abs(bevel-.53));
+ stone *= .78+.16*cos(r*3.36)+.06*sin(42.*a);
  vec3 color=mix(stone+inscription,edge,vWall);
- color+=vec3(.55,.055,.09)*(1.0-smoothstep(.002,.012,vSeam))*activation*(1.0-vWall);
+ color+=vec3(.55,.055,.09)*(1.0-smoothstep(.004,.021,vSeam))*activation*(1.0-vWall);
  color+=vec3(.10,.008,.02)*failure*vWall;
  gl_FragColor=vec4(color,1.0);
  #include <tonemapping_fragment>

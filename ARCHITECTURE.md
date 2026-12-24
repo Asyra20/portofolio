@@ -144,3 +144,11 @@ Pause nonessential hidden-tab activity and bound resume deltas. Context loss/ini
 Lightweight tests cover normalization/zero range/clamps, chapter mapping/navigation, camera interpolation, reversible transitions and deterministic corruption. Browser checks cover real input, lifecycle, focus, hydration, resize, direct jumps and descent. Typecheck, lint and production build are separate requirements. Visual evidence uses seven mandatory views and traversal video (docs/PHASES.md).
 
 Authored deterministic fragments replace physical simulation for control/reversibility. Mostly opaque surfaces reduce cost while keeping spatial credibility. Native scroll preserves browser behavior but needs careful initialization and touch wording review. Procedural geometry reduces asset dependency but requires silhouette/material refinement. Quality tiers preserve narrative before effect density. Record measured compromises rather than claiming untested performance.
+
+## Phase 6 art pass
+
+The existing world owns instanced botanical and architectural batches, mineral shading and a distant sky plane. R3F disposes the declarative plane and shader. Shared batch resources remain manually disposed. JourneyRig alone adjusts perspective for portrait framing. No new dependency or per-frame React state.
+
+## P7 production scheduling
+
+Normal and reduced modes render on demand. Scroll, mouse movement and pointer exit signal the rig, which requests subsequent frames only until camera damping has settled. Hidden or unavailable scenes stop. Full-motion diagnostics intentionally sample continuously. A 12-frame slow streak drops DPR by 0.25 to a floor of 0.75. Recovery requires 150 fast frames per step. Invalid or very long intervals reset the streak. React handles density changes and discrete narrative boundaries. The optional profile query counts experience commits without an overlay. The benchmark samples actual color clears separately from diagnostics.

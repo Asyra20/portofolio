@@ -57,3 +57,7 @@ Support keyboard/focus navigation, a skip-intense-transition action, readable co
 Inspect opening, sanctuary midpoint, dormant sky, fracture, crossing, high corruption and final throne. Check silhouettes, depth, UI contrast, materials, lighting/fog, camera clearance and palette continuity. Record desktop/mobile, low/high quality and reduced-motion variants. Video is necessary for motion/reversibility.
 
 Lower tiers may reduce resolution, particles, transparent layers, geometry detail and post-processing. Retain five recognizable landmarks, real parallax, thick spatial fracture/crossing, all six corruption behaviors in economical form and the monumental empty throne. Prefer authored procedural approximations to empty chapters or pre-rendered replacements. Report fidelity compromises honestly.
+
+## P6 visual treatment
+
+The broken lunar orbit recurs in the sanctuary's forked rays, the illuminated cut edges of the firmament and the interrupted halo behind the empty seat. The sky shifts from silver mist to burgundy and a pale horizon. Faceted leaves, paired blades, split piers and stepped lancets keep silhouettes legible across detail tiers. Materials remain stylized. The ending uses the existing exact text and return action.

@@ -1,0 +1,101 @@
+{
+  "samples": {
+    "dormant": {
+      "activation": 0,
+      "failure": 0,
+      "opening": 0,
+      "light": 0,
+      "glance": 0
+    },
+    "awakening": {
+      "activation": 0.8751922820812984,
+      "failure": 0,
+      "opening": 0,
+      "light": 0,
+      "glance": 0
+    },
+    "failure": {
+      "activation": 1,
+      "failure": 0.5812563052283451,
+      "opening": 0.02743394403847319,
+      "light": 0.29919733157488415,
+      "glance": 0
+    },
+    "rupture": {
+      "activation": 1,
+      "failure": 1,
+      "opening": 0.999998993789251,
+      "light": 1,
+      "glance": 0
+    },
+    "crossing": {
+      "activation": 1,
+      "failure": 1,
+      "opening": 1,
+      "light": 1,
+      "glance": 0.00220471375165603
+    },
+    "below": {
+      "activation": 1,
+      "failure": 1,
+      "opening": 1,
+      "light": 0.9926672301197923,
+      "glance": 0.999999999666899
+    },
+    "beyond": {
+      "activation": 1,
+      "failure": 1,
+      "opening": 1,
+      "light": 0,
+      "glance": 0
+    }
+  },
+  "costs": {
+    "dormant": {
+      "draws": 47,
+      "triangles": 55042,
+      "geometries": 15,
+      "textures": 1
+    },
+    "awakening": {
+      "draws": 63,
+      "triangles": 57882,
+      "geometries": 27,
+      "textures": 1
+    },
+    "failure": {
+      "draws": 64,
+      "triangles": 57930,
+      "geometries": 29,
+      "textures": 1
+    },
+    "rupture": {
+      "draws": 64,
+      "triangles": 57930,
+      "geometries": 29,
+      "textures": 1
+    },
+    "crossing": {
+      "draws": 55,
+      "triangles": 59038,
+      "geometries": 29,
+      "textures": 1
+    },
+    "below": {
+      "draws": 53,
+      "triangles": 50782,
+      "geometries": 29,
+      "textures": 1
+    },
+    "beyond": {
+      "draws": 46,
+      "triangles": 54154,
+      "geometries": 29,
+      "textures": 1
+    }
+  },
+  "errors": [],
+  "metrics": "Status: ready · motion: reduced · visible: true\nRenderer: c41f39a8-4426-4b36-bb16-39abaac6a8c6 · DPR: 1\nDraws: 63 · triangles: 57882\nGeometries: 29 · textures: 1\np95 frame: 0.00 ms · samples: 0\nANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "renderer": "SwiftShader software WebGL",
+  "mode": "low portrait reduced"
+}

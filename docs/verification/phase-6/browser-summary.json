@@ -1,0 +1,72 @@
+{
+  "stats": {
+    "startTime": "2026-12-24T08:02:07.217Z",
+    "duration": 1132875.73,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "ritual corruption reverses and fades into silence (standard)",
+      "passed": true
+    },
+    {
+      "title": "ritual corruption reverses and fades into silence (low reduced)",
+      "passed": true
+    },
+    {
+      "title": "renders real geometry, keeps one renderer across resize/preferences, and captures baseline",
+      "passed": true
+    },
+    {
+      "title": "honors live system reduced motion and pauses rendering when document visibility changes",
+      "passed": true
+    },
+    {
+      "title": "survives actual WebGL context loss/restoration and explicit retry",
+      "passed": true
+    },
+    {
+      "title": "provides useful narrative and retry when WebGL initialization fails",
+      "passed": true
+    },
+    {
+      "title": "server-rendered story and keyboard skip link remain accessible without JavaScript",
+      "passed": true
+    },
+    {
+      "title": "fracture stages, reverse reconstruction and shader health (standard desktop)",
+      "passed": true
+    },
+    {
+      "title": "fracture stages, reverse reconstruction and shader health (low portrait reduced)",
+      "passed": true
+    },
+    {
+      "title": "bottom entry, native wheel/keyboard/scrollbar mapping, reversal and first reveal",
+      "passed": true
+    },
+    {
+      "title": "chapter keyboard controls, resize, history, skip and reduced-motion return",
+      "passed": true
+    },
+    {
+      "title": "programmatic travel can be interrupted without a later snap",
+      "passed": true
+    },
+    {
+      "title": "captures continuous forward/reverse route and records camera samples",
+      "passed": true
+    },
+    {
+      "title": "native touch semantics and visible ascend alternative on mobile emulation",
+      "passed": true
+    },
+    {
+      "title": "five-chapter graybox: seven views, portrait framing and stable repeated traversal",
+      "passed": true
+    }
+  ]
+}

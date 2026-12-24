@@ -1,0 +1,17 @@
+{
+  "browser": "156.0.8078.4",
+  "renderer": "SwiftShader software WebGL",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "seed": 7319,
+  "repeatedRoundTrips": 3,
+  "counts": [
+    "Geometries: 23 · textures: 1",
+    "Geometries: 23 · textures: 1",
+    "Geometries: 23 · textures: 1"
+  ],
+  "metrics": "Status: ready · motion: full · visible: true\nRenderer: 7904410b-aaf8-4428-b586-aa2f038caf2b · DPR: 0.75\nDraws: 46 · triangles: 43886\nGeometries: 23 · textures: 1\np95 frame: 490.70 ms · samples: 240\nANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "errors": []
+}

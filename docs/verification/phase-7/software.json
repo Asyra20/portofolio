@@ -1,0 +1,53 @@
+{
+  "browser": "156.0.8078.4",
+  "cpu": "Intel(R) Core(TM) 7 150U",
+  "viewport": [
+    1280,
+    900
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "initialDpr": 1,
+  "firstColorClearMs": 441.3000000715256,
+  "loadMs": 100.80000007152557,
+  "warmup": {
+    "elapsedMs": 7005.899999976158,
+    "submissions": 27,
+    "commits": 2,
+    "p50Ms": 16.700000047683716,
+    "p95Ms": 23.899999976158142,
+    "maxMs": 6517.700000047684,
+    "dpr": 1
+  },
+  "rounds": [
+    {
+      "elapsedMs": 8769.300000023843,
+      "submissions": 42,
+      "commits": 8,
+      "p50Ms": 22,
+      "p95Ms": 746.3999999761581,
+      "maxMs": 1162,
+      "dpr": 0.7494071146245059
+    },
+    {
+      "elapsedMs": 8068.900000071524,
+      "submissions": 30,
+      "commits": 10,
+      "p50Ms": 246.59999990463257,
+      "p95Ms": 792.2999999523163,
+      "maxMs": 912.7000000476837,
+      "dpr": 0.7494071146245059
+    },
+    {
+      "elapsedMs": 8137.400000023841,
+      "submissions": 38,
+      "commits": 10,
+      "p50Ms": 213.79999995231628,
+      "p95Ms": 393.8000000715256,
+      "maxMs": 467.39999997615814,
+      "dpr": 0.7494071146245059
+    }
+  ],
+  "submissionsBeforePointer": 155,
+  "idleCheckMs": 700,
+  "errors": []
+}

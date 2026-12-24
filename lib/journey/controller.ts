@@ -60,8 +60,9 @@ export class JourneyController {
     if (event.pointerType !== 'mouse') return;
     this.pointerX = (event.clientX / window.innerWidth - .5) * 2;
     this.pointerY = (event.clientY / window.innerHeight - .5) * 2;
+    if (!this.reduced) this.signal();
   };
-  private leave = () => { this.pointerX = 0; this.pointerY = 0; };
+  private leave = () => { this.pointerX = 0; this.pointerY = 0; if (!this.reduced) this.signal(); };
 
   mount() {
     this.mounted = true;

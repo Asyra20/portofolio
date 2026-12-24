@@ -46,7 +46,7 @@ describe('graybox world contracts', () => {
         object.quaternion.setFromUnitVectors(up, delta.normalize());
       }
       object.updateMatrix();
-      const half = piece.shape === 'box' ? new Vector3(.5, .5, .5) : piece.shape === 'column' || piece.shape === 'cone' ? new Vector3(1, .5, 1) : piece.shape === 'ring' ? new Vector3(1.02, 1.02, .02) : new Vector3(1, 1, 1);
+      const half = piece.shape === 'box' ? new Vector3(.5, .5, .5) : piece.shape === 'column' || piece.shape === 'cone' || piece.shape === 'blade' ? new Vector3(1, .5, 1) : piece.shape === 'ring' ? new Vector3(1.02, 1.02, .02) : new Vector3(1, 1, 1);
       return new Box3(half.clone().negate(), half).applyMatrix4(object.matrix).expandByScalar(.5);
     });
     const sample = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 }; const point = new Vector3();

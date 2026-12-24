@@ -1,11 +1,21 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const evidence = 'docs/verification/phase-5';
+const evidence = 'docs/verification/phase-7';
 
 test('renders real geometry, keeps one renderer across resize/preferences, and captures baseline', async ({ page, browser }) => {
   // Two renderer loads, 100 software-rendered samples, resize and narrative navigation.
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
+  // Canvas fallback children mount even in WebGL-capable browsers.
+  // Observe startup itself, not only the eventually ready state.
+  await page.addInitScript(() => {
+    new MutationObserver(records => {
+      if (records.some(r => r.oldValue === 'unavailable' ||
+        (r.target as Element).getAttribute('data-status') === 'unavailable')) {
+        document.documentElement.dataset.falseFailure = 'true';
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['data-status'] });
+  });
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -13,19 +23,20 @@ test('renders real geometry, keeps one renderer across resize/preferences, and c
   await expect(page.locator('#experience')).toHaveAttribute('data-status', 'ready');
   const canvas = page.locator('canvas');
   await expect(canvas).toHaveCount(1);
+  await expect(page.locator('html')).not.toHaveAttribute('data-false-failure', 'true');
   const identity = await canvas.getAttribute('data-renderer-id');
   await expect(page.getByLabel('Renderer diagnostics')).toContainText('Draws:');
   await expect.poll(async () => {
     const text = await page.getByLabel('Renderer diagnostics').textContent();
     return Number(text?.match(/samples: (\d+)/)?.[1] ?? 0);
-  }, { timeout: 30_000 }).toBeGreaterThanOrEqual(100);
+  }, { timeout: 75_000 }).toBeGreaterThanOrEqual(100);
   const metrics = await page.getByLabel('Renderer diagnostics').innerText();
   expect(Number(metrics.match(/triangles: (\d+)/)?.[1])).toBeGreaterThan(1000);
   await mkdir(evidence, { recursive: true });
   await writeFile(`${evidence}/baseline.json`, JSON.stringify({
     browser: browser.version(), userAgent: await page.evaluate(() => navigator.userAgent),
     viewport: page.viewportSize(), renderer: 'SwiftShader software GPU (explicit test flag)',
-    metrics, performanceScope: 'Phase 5 world start only; software renderer, not hardware FPS or final-world verification',
+    metrics, performanceScope: 'Phase 7 world start only; software renderer, not hardware FPS or final-world verification',
   }, null, 2));
   await page.goto('/');
   await expect(page.locator('#experience')).toHaveAttribute('data-status', 'ready');

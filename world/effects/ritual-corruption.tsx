@@ -54,9 +54,12 @@ function setUniforms(materials: ShaderMaterial[], s: CorruptionState, reduced: b
 }
 function RitualBatch({ pieces, geometry, material, journey }: { pieces: Piece[]; geometry: BufferGeometry; material: ShaderMaterial; journey: JourneyController }) {
   const ref=useRef<InstancedMesh>(null);
+  const previous = useRef(NaN);
   const scratch=useMemo(()=>({ object:new Object3D(), delta:new Vector3(), up:new Vector3(0,1,0), state:corruptionState() }),[]);
   useEffect(()=>{ const mesh=ref.current!; return ()=>mesh.dispose(); },[]);
   useFrame(()=>{
+    if (previous.current === journey.displayed) return;
+    previous.current = journey.displayed;
     const mesh=ref.current!; const {object,delta,up,state}=scratch;
     sampleCorruption(journey.displayed,state);
     pieces.forEach((piece,i)=>{

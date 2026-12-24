@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
-const evidence='docs/verification/phase-5';
+const evidence='docs/verification/phase-7';
 const stages=[['omen',.36],['entry',.61],['growth',.67],['peak',.76],['release',.84],['silence',.96]] as const;
 for(const low of [false,true])test(`ritual corruption reverses and fades into silence (${low?'low reduced':'standard'})`,async({browser})=>{
   test.setTimeout(240_000);await mkdir(evidence,{recursive:true});
-  const context=await browser.newContext({viewport:low?{width:390,height:844}:{width:1100,height:800},reducedMotion:low?'reduce':'no-preference',recordVideo:low?undefined:{dir:`${evidence}/video`,size:{width:1100,height:800}}});
+  const context=await browser.newContext({viewport:low?{width:390,height:844}:{width:1100,height:800},reducedMotion:low?'reduce':'no-preference',recordVideo:low?undefined:{dir:`${evidence}/video`,size:{ width: 480, height: 340 }}});
   const page=await context.newPage();const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
   await page.goto(`/?diagnostics=1${low?'&quality=low':''}`);const canvas=page.locator('canvas');await expect(canvas).toHaveAttribute('data-positioned','true');

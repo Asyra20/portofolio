@@ -1,8 +1,8 @@
 'use client';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { AmbientLight, DirectionalLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Fog, InstancedMesh, MeshStandardMaterial, Object3D, SphereGeometry, TorusGeometry, Vector3 } from 'three';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AmbientLight, DirectionalLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Fog, InstancedMesh, MeshStandardMaterial, Object3D, OctahedronGeometry, ShaderMaterial, TorusGeometry, Vector3 } from 'three';
 import type { JourneyController } from '@/lib/journey/controller';
 import { sampleAtmosphere } from '@/lib/journey/world';
 import { corruptionState, sampleCorruption } from '@/lib/journey/corruption';
@@ -12,17 +12,29 @@ import { makeWorld, type Piece, type Shape, type Surface } from './layout';
 
 function createResources() {
   const geometries = {
-    box: new BoxGeometry(1, 1, 1), column: new CylinderGeometry(.8, 1, 1, 10),
-    cone: new ConeGeometry(1, 1, 6), orb: new SphereGeometry(1, 16, 12),
+    facet: new OctahedronGeometry(1), box: new BoxGeometry(1, 1, 1), column: new CylinderGeometry(.8, 1, 1, 10),
+    cone: new ConeGeometry(1, 1, 6), blade: new ConeGeometry(1, 1, 3, 1, true),
     ring: new TorusGeometry(1, .018, 6, 64, Math.PI * 1.84),
   };
   const material = (color: string, emissive = '#000000', emissiveIntensity = 0) => new MeshStandardMaterial({ color, roughness: .83, metalness: .16, emissive, emissiveIntensity });
   const materials = {
-    stone: material('#657088'), pale: material('#aaa8a3'), bark: material('#807c91'),
+    glass: material('#7598bd', '#6495ba', .36), stone: material('#657088'), pale: material('#aaa8a3'), bark: material('#807c91'),
     leaf: material('#aabec7'), gold: material('#b3a483', '#b8a27c', .22),
     ink: material('#252436'), red: material('#642631', '#b31e3e', .65),
     silver: material('#c8d2df', '#c8d2df', .65),
   };
+  materials.glass.metalness = .72;
+  materials.glass.roughness = .12;
+  materials.gold.metalness = .68;
+  // Object-space mineral bands stay attached to each moving viewpoint's stonework.
+  for (const surface of [materials.stone, materials.pale, materials.bark]) {
+    surface.onBeforeCompile = shader => {
+      shader.vertexShader = 'varying vec3 mineral;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n mineral = (instanceMatrix * vec4(position, 1.)).xyz;');
+      shader.fragmentShader = 'varying vec3 mineral;\n' + shader.fragmentShader.replace('#include <color_fragment>',
+        '#include <color_fragment>\n float vein = sin(dot(mineral,vec3(6.,1.8,4.))+2.*sin(mineral.y*3.+mineral.x)); diffuseColor.rgb *= .82+.12*vein+.06*sin(vein*17.+mineral.z*14.);');
+    };
+  }
   return { geometries, materials };
 }
 type Resources = ReturnType<typeof createResources>;
@@ -70,7 +82,10 @@ const PALETTES = ['#101b32', '#11182b', '#222337', '#130c1a', '#090b16'].map(col
 
 export default function GrayboxWorld({ journey, diagnostics }: { journey: JourneyController; diagnostics: boolean }) {
   const resources = useMemo(() => createResources(), []);
-  const chapters = useMemo(() => makeWorld(), []);
+  const [low] = useState(() => window.innerWidth < 600 || new URLSearchParams(window.location.search).get('quality') === 'low');
+  const chapters = useMemo(() => makeWorld(low), [low]);
+  const skyMaterial = useRef<ShaderMaterial>(null);
+  const sky = useMemo(() => ({ base: { value: new Color() }, ascent: { value: 0 } }), []);
   const { gl } = useThree();
   const corruption = useRef(corruptionState());
   const ambient = useRef<AmbientLight>(null);
@@ -94,12 +109,23 @@ export default function GrayboxWorld({ journey, diagnostics }: { journey: Journe
     const state = sampleAtmosphere(journey.displayed, sample.current);
     background.copy(PALETTES[state.from]).lerp(PALETTES[state.to], state.blend);
     fog.color.copy(background);
+    if (skyMaterial.current) {
+      skyMaterial.current.uniforms.base.value.copy(background);
+      skyMaterial.current.uniforms.ascent.value = journey.displayed;
+    }
+    const wake = Math.max(0, 1 - Math.abs(journey.displayed - .32) * 8);
+    setEmission(resources.materials.gold, .19 + wake * .85);
+    setEmission(resources.materials.glass, .24 + wake * .7);
     setEmission(resources.materials.red, .08 + state.red * .8);
     if (diagnostics) gl.domElement.setAttribute('data-ending', state.ending.toFixed(3));
   }, -1);
   return <>
     <primitive object={background} attach="background" />
     <primitive object={fog} attach="fog" />
+    <mesh position={[0, 35, -58]}>
+      <planeGeometry args={[220, 190]} />
+      <shaderMaterial ref={skyMaterial} uniforms={sky} vertexShader={skyVertex} fragmentShader={skyFragment} />
+    </mesh>
     <ambientLight ref={ambient} intensity={.85} color="#aebbd6" />
     <directionalLight ref={moonlight} position={[10, 45, 22]} intensity={2.5} color="#d3dfff" />
     <directionalLight position={[-18, 65, -30]} intensity={1.6} color="#a8a2ce" />
@@ -111,3 +137,33 @@ export default function GrayboxWorld({ journey, diagnostics }: { journey: Journe
     </group>
   </>;
 }
+
+const skyVertex = `
+varying vec2 sky;
+void main(){
+  sky = (modelMatrix*vec4(position,1.)).xy;
+  gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.);
+}`;
+
+const skyFragment = `
+varying vec2 sky;
+uniform vec3 base;
+uniform float ascent;
+void main(){
+  float d = length(sky-vec2(7.,13.));
+  float cloud = sin(sky.x*.23+sin(sky.y*.34)) + .5*sin(sky.x*.42+sky.y*1.4);
+  float veil = exp(-abs(sky.y-3.+cloud*2.)*.16);
+  float moon = 1.-smoothstep(11.8,12.,d);
+  vec3 lunar = vec3(.14,.24,.44)*(veil*.46+exp(-.086*abs(d-12.)));
+  lunar += moon*vec3(.76,.84,1.)*(.92+.05*cloud);
+  float height = sky.y-74.;
+  float halo = length(vec2(sky.x,height));
+  vec3 ivory = vec3(.39,.36,.41)*exp(-halo*.085);
+  ivory += vec3(.08,.07,.1)*exp(-abs(height+14.+cloud)*.55);
+  vec3 col = base+lunar*(1.-smoothstep(.10,.32,ascent));
+  col += ivory*smoothstep(.78,.98,ascent);
+  col += vec3(.11,.022,.038)*exp(-length(sky-vec2(-8.,51.))*.056)*smoothstep(.50,.69,ascent)*(1.-smoothstep(.76,.92,ascent));
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
